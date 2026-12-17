@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كتاب المشروع · دليل تطوير الويب</title>
+<meta name="description" content="مع الموقع تقدّم كتابًا يشرح ماذا بنيت وكيف. لا تتركه للنهاية: في آخر كل درس يوجد صندوق «كتاب المشروع» يقول لك ماذا تضيف اليوم.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="topnav">
+  <div class="topnav-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>دليل تطوير الويب</span></a>
+    <button class="search-btn" type="button" aria-label="بحث"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-ph">ابحث في الدروس</span><kbd dir="ltr">Ctrl K</kbd></button>
+    <nav class="topnav-links" aria-label="روابط">
+      <a href="index.html">الرئيسية</a>
+      <a href="lesson-1.html" class="on">الدروس</a>
+      <a href="index.html#downloads">التنزيلات</a>
+    </nav>
+    <button class="icon-btn theme-btn" type="button" aria-label="تبديل الوضع الداكن"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="الدروس"><nav>
+  <div class="side-group">ابدأ هنا</div>
+  <ul><li><a href="index.html"><span class="num">•</span>عن الدليل</a></li><li><a href="book.html" class="on" aria-current="page"><span class="num"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7h7M9 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>كتاب المشروع</a></li></ul>
+  <div class="side-group">الأساسيات</div>
+  <ul><li><a href="lesson-1.html"><span class="num">1</span>تثبيت Visual Studio 2022</a></li><li><a href="lesson-2.html"><span class="num">2</span>الخادم: ⁦C#⁩ وMVVM</a></li><li><a href="lesson-3.html"><span class="num">3</span>قاعدة البيانات</a></li><li><a href="lesson-4.html"><span class="num">4</span>الاتصال بقاعدة البيانات</a></li><li><a href="lesson-5.html"><span class="num">5</span>الواجهة: HTML وCSS وJS</a></li><li><a href="lesson-6.html"><span class="num">6</span>طلبات HTTP وfetch</a></li><li><a href="lesson-7.html"><span class="num">7</span>الدخول والصلاحيات</a></li><li><a href="lesson-8.html"><span class="num">8</span>إدارة المستخدمين</a></li><li><a href="lesson-9.html"><span class="num">9</span>صفحة المشترك</a></li><li><a href="lesson-10.html"><span class="num">10</span>صفحة المدرّب</a></li></ul>
+  <div class="side-group">الإضافات</div>
+  <ul><li><a href="lesson-11.html"><span class="num">11</span>الوراثة في Views</a></li><li><a href="lesson-12.html"><span class="num">12</span>User Control</a></li><li><a href="lesson-13.html"><span class="num">13</span>Validation</a></li><li><a href="lesson-14.html"><span class="num">14</span>SQL Injection</a></li><li><a href="lesson-15.html"><span class="num">15</span>Value Converter</a></li><li><a href="lesson-16.html"><span class="num">16</span>الملفات</a></li><li><a href="lesson-17.html"><span class="num">17</span>الخرائط</a></li><li><a href="lesson-18.html"><span class="num">18</span>المؤقّتات</a></li><li><a href="lesson-19.html"><span class="num">19</span>الذكاء الاصطناعي</a></li></ul>
+  <div class="side-group">ملفات</div>
+  <ul><li><a href="index.html#downloads"><span class="num">↓</span>التنزيلات والحل الكامل</a></li></ul>
+</nav></aside><div class="scrim" hidden></div>
+<div class="layout">
+<main id="main" class="content">
+  <div class="crumbs"><a href="index.html">الرئيسية</a><span aria-hidden="true">‹</span><span>كتاب المشروع</span></div>
+  <h1>كتاب المشروع</h1>
+  <p class="lead">مع الموقع تقدّم كتابًا يشرح ماذا بنيت وكيف. لا تتركه للنهاية: في آخر كل درس يوجد صندوق «كتاب المشروع» يقول لك ماذا تضيف اليوم.</p>
+  <div class="callout learn"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>ستتعلم</span></div><div class="c-body"><ul>
+<li>ما هي فصول الكتاب، وكم علامة لكل جزء</li>
+<li>قواعد الشكل: الخط، الترويسة، أرقام الصفحات، الفهرس</li>
+<li>أي درس يضيف ماذا إلى أي فصل</li>
+<li>أدوات الرسم: ERD وUML ومخطط التنقل</li>
+</ul>
+</div></div><h2 id="ابدأ-من-القالب"><a class="anchor" href="#ابدأ-من-القالب" aria-hidden="true" tabindex="-1">#</a>ابدأ من القالب</h2><ol>
+<li>نزّل <a href="downloads/project-book-template.docx">قالب كتاب المشروع</a> (Word).</li>
+<li>املأ صفحة الغلاف، واكتب اسمك واسم المشروع في الترويسة (Header).</li>
+<li>في آخر كل درس، افتح الكتاب وأضف ما يطلبه صندوق <strong>كتاب المشروع</strong>.</li>
+<li>قبل التسليم: زر يمين على الفهرس ← <strong>Update Field</strong> ← <strong>Update entire table</strong>.</li>
+</ol>
+<p>القالب جاهز حسب <a href="https://meyda.education.gov.il/files/CSIT/web-services-asynchronous-programming-and-databases-Project.pdf" target="_blank" rel="noopener">إرشادات كتابة ملف المشروع في هذه البدائل</a>.</p>
+<h2 id="الشكل-15"><a class="anchor" href="#الشكل-15" aria-hidden="true" tabindex="-1">#</a>الشكل (15%)</h2><p>حسب <a href="https://meyda.education.gov.il/files/CSIT/Eval_Int_Async_DB_02052024.pdf" target="_blank" rel="noopener">سُلّم تقييم ملف المشروع</a>:</p>
+<div class="table-wrap"><table><thead><tr><th>البند</th><th>العلامة</th><th>ماذا تفعل؟</th></tr></thead><tbody><tr><td>صفحة الغلاف</td><td>2</td><td>حسب القالب</td></tr><tr><td>الفهرس</td><td>2</td><td>فهرس تلقائي مرتبط بالفصول</td></tr><tr><td>خط واحد</td><td>2</td><td>David أو Arial، حجم النص 12 على الأكثر</td></tr><tr><td>العناوين</td><td>3</td><td>Heading 1 للفصل، Heading 2 للقسم، Heading 3 لما تحته</td></tr><tr><td>أرقام الصفحات</td><td>3</td><td>في التذييل (Footer)</td></tr><tr><td>تنسيق ثابت</td><td>3</td><td>نفس الهوامش والمسافات في كل الصفحات</td></tr></tbody></table></div><div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">الفهرس اليدوي</span></div><div class="c-body"><p>فهرس تكتبه بيدك لا يُحسب. الفهرس يجب أن يكون <strong>تلقائيًا</strong>: <strong>References ← Table of Contents</strong>. ولكي يعمل، كل عنوان يجب أن يكون بنمط <strong>Heading 1/2/3</strong>، وليس نصًّا عريضًا فقط.</p>
+</div></div><p><strong>صفحة الغلاف</strong> فيها: شعار المدرسة، اسم المدرسة، اسم المشروع، اسم الطالب، رقم الهوية، اسم المرشد، اسم البديل («خدمات الويب، البرمجة غير المتزامنة وقواعد البيانات»)، وتاريخ التسليم.</p>
+<h2 id="المحتوى-85"><a class="anchor" href="#المحتوى-85" aria-hidden="true" tabindex="-1">#</a>المحتوى (85%)</h2><div class="table-wrap"><table><thead><tr><th>الفصل</th><th>العلامة</th><th>ماذا فيه؟</th></tr></thead><tbody><tr><td>1. المقدمة</td><td>5</td><td>فكرة الموقع، لمن هو، الأهداف، بيئة التطوير، اللغات، طبقات النظام</td></tr><tr><td>متطلبات النظام والصلاحيات</td><td>5</td><td>ماذا يحتاج الجهاز، كيف نشغّل المشروع، من يستطيع ماذا</td></tr><tr><td>2. تحليل النظام</td><td>ضمن UML وERD</td><td>ERD، شجرة العمليات، UseCase، DFD-0</td></tr><tr><td>3. قاعدة البيانات</td><td>10</td><td>DSD، كل جدول مع شرح كل عمود، جدول ربط واحد على الأقل</td></tr><tr><td>مخططات UML وERD</td><td>10</td><td>العلاقات بين الأصناف وبين الجداول</td></tr><tr><td>4. جانب الخادم وجانب العميل (المعمارية)</td><td>15</td><td>الطبقات، مخطط الأصناف، تنظيم الملفات، أهم العمليات مع كود</td></tr><tr><td>تنفيذ المشروع: الكود والفحوص</td><td>15</td><td>لكل صنف: دوره، متغيّراته، دوالّه، مع شرح</td></tr><tr><td>5. دليل المستخدم</td><td>10</td><td>صورة لكل شاشة، اسمها، هدفها، وشرح كل زر؛ مخطط التنقل</td></tr><tr><td>6. التأمل</td><td>5</td><td>ماذا تعلّمت، ما الصعب، ماذا كنت ستغيّر</td></tr><tr><td>8. الملاحق</td><td>10</td><td><strong>كل</strong> الكود كنص (وليس صورة)، مع التعليقات</td></tr><tr><td>بونص</td><td>10</td><td>موضوع صعب جدًا أو حجم أكبر من العادي</td></tr></tbody></table></div><p>و<strong>7. المراجع</strong> بأسلوب APA: كل موقع أو كتاب استعملته.</p>
+<div class="callout note"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ملاحظة</span><span class="c-title">ماذا يطلب البديل بالضبط؟</span></div><div class="c-body"><ul>
+<li><strong>3–4 جداول</strong> رئيسية على الأقل + <strong>جدول ربط</strong> واحد على الأقل. عندنا: <code>Branches</code>، <code>Users</code>، <code>Courses</code>، <code>Attendance</code>، وجدول الربط <code>Registrations</code>.</li>
+<li><strong>نوعان من المستخدمين</strong> على الأقل. عندنا ثلاثة: مدير، مدرّب، مشترك (والزائر بدون دخول).</li>
+<li><strong>Interface</strong> وخدمات ويب فيها: جلب، إضافة، تعديل، حذف.</li>
+<li><strong>مواضيع متقدّمة</strong> (اختر اثنين على الأقل): الوراثة، User Control مع Delegate، كود غير متزامن ومؤقّتات، ملفات، تشفير، SQL Injection، خدمة ويب خارجية.</li>
+</ul>
+</div></div><h2 id="ماذا-يضيف-كل-درس"><a class="anchor" href="#ماذا-يضيف-كل-درس" aria-hidden="true" tabindex="-1">#</a>ماذا يضيف كل درس؟</h2><div class="table-wrap"><table><thead><tr><th>الدرس</th><th>الفصل</th><th>ماذا تضيف؟</th></tr></thead><tbody><tr><td><a href="lesson-1.html">1</a></td><td>الغلاف، المقدمة</td><td>القالب، بيئة التطوير: Visual Studio 2022 و⁦.NET 8⁩</td></tr><tr><td><a href="lesson-2.html">2</a></td><td>المقدمة، جانب الخادم</td><td>طبقات MVVM، أول UML للـ Model</td></tr><tr><td><a href="lesson-3.html">3</a></td><td>قاعدة البيانات، التحليل</td><td>الجداول، DSD، ERD</td></tr><tr><td><a href="lesson-4.html">4</a></td><td>جانب الخادم</td><td><code>Interface</code> وخدمات CRUD</td></tr><tr><td><a href="lesson-5.html">5</a></td><td>جانب العميل، دليل المستخدم</td><td>الصفحات الأولى وصور الشاشات</td></tr><tr><td><a href="lesson-6.html">6</a></td><td>جانب الخادم والعميل</td><td>جدول الخدمات: Method، العنوان، الرد</td></tr><tr><td><a href="lesson-7.html">7</a></td><td>المقدمة، التحليل</td><td>الأدوار والصلاحيات، UseCase، التشفير (Hash + Salt)</td></tr><tr><td><a href="lesson-8.html">8</a></td><td>الخادم والعميل</td><td>إدارة المستخدمين، شاشة المدير</td></tr><tr><td><a href="lesson-9.html">9</a></td><td>الخادم، التحليل</td><td>التسجيل في دورة، شجرة العمليات</td></tr><tr><td><a href="lesson-10.html">10</a></td><td>قاعدة البيانات، الخادم</td><td>جدول <code>Attendance</code>، Transaction</td></tr><tr><td><a href="lesson-11.html">11</a></td><td>جانب العميل</td><td>موضوع متقدّم: الوراثة في Views</td></tr><tr><td><a href="lesson-12.html">12</a></td><td>جانب العميل</td><td>موضوع متقدّم: User Control وDelegate</td></tr><tr><td><a href="lesson-13.html">13</a></td><td>الخادم والعميل</td><td>فحص المدخلات في الجهتين</td></tr><tr><td><a href="lesson-14.html">14</a></td><td>جانب الخادم</td><td>الحماية من SQL Injection</td></tr><tr><td><a href="lesson-15.html">15</a></td><td>جانب الخادم</td><td>Value Converter</td></tr><tr><td><a href="lesson-16.html">16</a></td><td>الخادم والعميل</td><td>رفع الصور وتصدير CSV</td></tr><tr><td><a href="lesson-17.html">17</a></td><td>العميل، قاعدة البيانات</td><td>الخرائط</td></tr><tr><td><a href="lesson-18.html">18</a></td><td>الخادم والعميل</td><td>المؤقّتات والكود غير المتزامن</td></tr><tr><td><a href="lesson-19.html">19</a></td><td>جانب الخادم</td><td>خدمة ويب خارجية: الذكاء الاصطناعي</td></tr></tbody></table></div><h2 id="أدوات-الرسم"><a class="anchor" href="#أدوات-الرسم" aria-hidden="true" tabindex="-1">#</a>أدوات الرسم</h2><div class="table-wrap"><table><thead><tr><th>المخطط</th><th>الأداة</th></tr></thead><tbody><tr><td>ERD وDSD وUML وUseCase وDFD</td><td><a href="https://app.diagrams.net" target="_blank" rel="noopener">diagrams.net</a> (مجاني، في المتصفح)</td></tr><tr><td>أعمدة كل جدول وأنواعها</td><td><strong>SQL Server Object Explorer</strong> ← زر يمين على الجدول ← <strong>View Designer</strong></td></tr><tr><td>مخطط الأصناف من الكود</td><td>زر يمين على الملف في Visual Studio ← <strong>View Class Diagram</strong> (إذا كان مثبّتًا)</td></tr></tbody></table></div><div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">صور الكود</span></div><div class="c-body"><p>في الملاحق الكود يكون <strong>نصًّا</strong> منسوخًا، وليس صورة شاشة. انسخ من Visual Studio والصق في Word بخط ثابت مثل Consolas.</p>
+</div></div><h2 id="قبل-التسليم"><a class="anchor" href="#قبل-التسليم" aria-hidden="true" tabindex="-1">#</a>قبل التسليم</h2><div class="callout check"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تحقّق</span></div><div class="c-body"><ul>
+<li>الفهرس محدّث، وكل العناوين بنمط Heading.</li>
+<li>في الترويسة: اسمك واسم المشروع. في التذييل: رقم الصفحة.</li>
+<li>كل جدول في قاعدة البيانات مشروح عمودًا عمودًا.</li>
+<li>في دليل المستخدم: صورة لكل شاشة، لكل نوع مستخدم.</li>
+<li>التأمل نصف صفحة إلى صفحة، وفيه ماذا تعلّمت، وليس «شكرًا، استمتعت» فقط.</li>
+<li>المراجع بأسلوب APA.</li>
+<li>الملاحق: كل الكود كنص.</li>
+</ul>
+</div></div>
+  <nav class="pager" aria-label="التنقل">
+    <a class="pager-card prev" href="index.html"><span class="p-label">→ السابق</span><span class="p-title">عن الدليل</span></a>
+    <a class="pager-card next" href="lesson-1.html"><span class="p-label">التالي ←</span><span class="p-title">الدرس 1: تثبيت Visual Studio 2022</span></a>
+  </nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><div class="toc-title">في هذه الصفحة</div><ul><li class="d2"><a href="#ابدأ-من-القالب">ابدأ من القالب</a></li><li class="d2"><a href="#الشكل-15">الشكل (15%)</a></li><li class="d2"><a href="#المحتوى-85">المحتوى (85%)</a></li><li class="d2"><a href="#ماذا-يضيف-كل-درس">ماذا يضيف كل درس؟</a></li><li class="d2"><a href="#أدوات-الرسم">أدوات الرسم</a></li><li class="d2"><a href="#قبل-التسليم">قبل التسليم</a></li></ul></nav>
+</div>
+<footer class="foot"><div class="foot-in">
+  <div><b>دليل تطوير الويب</b><p>دليل عملي لتعلّم تطوير الويب بالبناء: ⁦C#⁩ و⁦.NET 8⁩، وقاعدة بيانات SQL Server (LocalDB)، وHTML وCSS وJavaScript.</p></div>
+  <div><b>مصادر رسمية</b><ul>
+    <li><a href="https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements" target="_blank" rel="noopener">متطلبات Visual Studio 2022</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api?view=aspnetcore-8.0" target="_blank" rel="noopener">أول Web API في ASP.NET Core</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/sql/connect/ado-net/microsoft-ado-net-sql-server" target="_blank" rel="noopener">توثيق Microsoft.Data.SqlClient</a></li>
+    <li><a href="https://meyda.education.gov.il/files/CSIT/Eval_Int_Async_DB_02052024.pdf" target="_blank" rel="noopener">مخطط تقييم المشروع (وزارة التربية)</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener">استخدام fetch (MDN)</a></li>
+  </ul></div>
+</div></footer>
+<div class="search-modal" hidden role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search-box">
+    <div class="search-input"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="ابحث: SQL، fetch، interface…" aria-label="نص البحث"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+    <div class="search-foot">↑ ↓ للتنقّل · Enter للفتح</div>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>

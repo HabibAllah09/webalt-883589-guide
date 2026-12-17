@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التسجيل للدورات وصفحة المشترك · دليل تطوير الويب</title>
+<meta name="description" content="في هذا الدرس يسجّل المشترك نفسه في دورة بضغطة زر، ويرى دوراته في صفحة «دوراتي» ويلغي تسجيله. والمدير يرى المشتركين في كل دورة.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="topnav">
+  <div class="topnav-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>دليل تطوير الويب</span></a>
+    <button class="search-btn" type="button" aria-label="بحث"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-ph">ابحث في الدروس</span><kbd dir="ltr">Ctrl K</kbd></button>
+    <nav class="topnav-links" aria-label="روابط">
+      <a href="index.html">الرئيسية</a>
+      <a href="lesson-1.html" class="on">الدروس</a>
+      <a href="index.html#downloads">التنزيلات</a>
+    </nav>
+    <button class="icon-btn theme-btn" type="button" aria-label="تبديل الوضع الداكن"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="الدروس"><nav>
+  <div class="side-group">ابدأ هنا</div>
+  <ul><li><a href="index.html"><span class="num">•</span>عن الدليل</a></li><li><a href="book.html"><span class="num"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7h7M9 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>كتاب المشروع</a></li></ul>
+  <div class="side-group">الأساسيات</div>
+  <ul><li><a href="lesson-1.html"><span class="num">1</span>تثبيت Visual Studio 2022</a></li><li><a href="lesson-2.html"><span class="num">2</span>الخادم: ⁦C#⁩ وMVVM</a></li><li><a href="lesson-3.html"><span class="num">3</span>قاعدة البيانات</a></li><li><a href="lesson-4.html"><span class="num">4</span>الاتصال بقاعدة البيانات</a></li><li><a href="lesson-5.html"><span class="num">5</span>الواجهة: HTML وCSS وJS</a></li><li><a href="lesson-6.html"><span class="num">6</span>طلبات HTTP وfetch</a></li><li><a href="lesson-7.html"><span class="num">7</span>الدخول والصلاحيات</a></li><li><a href="lesson-8.html"><span class="num">8</span>إدارة المستخدمين</a></li><li><a href="lesson-9.html" class="on" aria-current="page"><span class="num">9</span>صفحة المشترك</a></li><li><a href="lesson-10.html"><span class="num">10</span>صفحة المدرّب</a></li></ul>
+  <div class="side-group">الإضافات</div>
+  <ul><li><a href="lesson-11.html"><span class="num">11</span>الوراثة في Views</a></li><li><a href="lesson-12.html"><span class="num">12</span>User Control</a></li><li><a href="lesson-13.html"><span class="num">13</span>Validation</a></li><li><a href="lesson-14.html"><span class="num">14</span>SQL Injection</a></li><li><a href="lesson-15.html"><span class="num">15</span>Value Converter</a></li><li><a href="lesson-16.html"><span class="num">16</span>الملفات</a></li><li><a href="lesson-17.html"><span class="num">17</span>الخرائط</a></li><li><a href="lesson-18.html"><span class="num">18</span>المؤقّتات</a></li><li><a href="lesson-19.html"><span class="num">19</span>الذكاء الاصطناعي</a></li></ul>
+  <div class="side-group">ملفات</div>
+  <ul><li><a href="index.html#downloads"><span class="num">↓</span>التنزيلات والحل الكامل</a></li></ul>
+</nav></aside><div class="scrim" hidden></div>
+<div class="layout">
+<main id="main" class="content">
+  <div class="crumbs"><a href="index.html">الرئيسية</a><span aria-hidden="true">‹</span><span>الدرس 9 من 19</span></div>
+  <h1>التسجيل للدورات وصفحة المشترك</h1>
+  <p class="lead">في هذا الدرس يسجّل المشترك نفسه في دورة بضغطة زر، ويرى دوراته في صفحة «دوراتي» ويلغي تسجيله. والمدير يرى المشتركين في كل دورة.</p>
+  <div class="callout learn"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>ستتعلم</span></div><div class="c-body"><ul>
+<li>كيف نعرف <strong>من المستخدم</strong> في الخادم بدون أن يرسل رقمه</li>
+<li><strong>الوراثة</strong> في الـ Controllers: class أب اسمه <code>AppController</code></li>
+<li>قواعد التسجيل: الدورة موجودة، فيها مكان، ولا تسجيل مرتين</li>
+<li>ViewModel داخل ViewModel (<strong>Composition</strong>)</li>
+<li>البطاقة تتغيّر حسب المستخدم: زائر، مشترك، أو غيرهما</li>
+</ul>
+</div></div><figure class="shot"><img src="assets/img/l9-index.webp" width="1100" height="654" alt="صفحة الدورات كما تراها المشتركة سارة: زر سجّلني، وعلامة أنت مسجّل، وزر معطّل في الدورة الممتلئة" loading="lazy"><figcaption>صفحة الدورات كما تراها المشتركة سارة.</figcaption></figure>
+
+<h2 id="من-يفعل-ماذا-بالتسجيلات"><a class="anchor" href="#من-يفعل-ماذا-بالتسجيلات" aria-hidden="true" tabindex="-1">#</a>من يفعل ماذا بالتسجيلات؟</h2><div class="table-wrap"><table><thead><tr><th>العنوان</th><th>من؟</th><th>ماذا يفعل؟</th></tr></thead><tbody><tr><td><code>POST /api/registrations</code></td><td>مشترك</td><td>يسجّل <strong>نفسه</strong> في دورة</td></tr><tr><td><code>GET /api/registrations/mine</code></td><td>مشترك</td><td>دوراتي</td></tr><tr><td><code>GET /api/registrations?courseId=1</code></td><td>مدير</td><td>المشتركون في دورة</td></tr><tr><td><code>DELETE /api/registrations/5</code></td><td>مشترك أو مدير</td><td>المشترك يلغي تسجيله فقط. المدير يلغي أي تسجيل</td></tr></tbody></table></div><div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">المشترك لا يرسل رقمه</span></div><div class="c-body"><p>لو أرسل المتصفح <code>participantId</code>، يستطيع أي مشترك أن يسجّل غيره أو يلغي تسجيل غيره. لذلك المتصفح يرسل <strong>رقم الدورة فقط</strong>، والخادم يأخذ رقم المشترك من الـ Cookie.</p>
+</div></div><h2 id="الخطوة-1-model-التسجيل"><a class="anchor" href="#الخطوة-1-model-التسجيل" aria-hidden="true" tabindex="-1">#</a>الخطوة 1: Model التسجيل</h2><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Models/Registration.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code><span class="token keyword">namespace</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>Models</span><span class="token punctuation">;</span>
+
+<span class="token comment">// مشترك سجّل في دورة (سطر في جدول الربط Registrations)</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">Registration</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> Id <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> ParticipantId <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>   <span class="token comment">// مفتاح أجنبي: أي مشترك؟</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> CourseId <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>        <span class="token comment">// مفتاح أجنبي: أي دورة؟</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name">DateTime</span> RegisteredAt <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre></div><h2 id="الخطوة-2-الأب-appcontroller"><a class="anchor" href="#الخطوة-2-الأب-appcontroller" aria-hidden="true" tabindex="-1">#</a>الخطوة 2: الأب AppController</h2><p>في الدرس 8 قرأنا رقم المستخدم من الـ Cookie داخل <code>UsersController</code>. الآن نحتاجه في عدة Controllers. بدل أن نكرّر الكود، نكتبه مرة واحدة في class أب:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Controllers/AppController.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code><span class="token keyword">using</span> <span class="token namespace">System<span class="token punctuation">.</span>Security<span class="token punctuation">.</span>Claims</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">Microsoft<span class="token punctuation">.</span>AspNetCore<span class="token punctuation">.</span>Mvc</span><span class="token punctuation">;</span>
+
+<span class="token keyword">namespace</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>Controllers</span><span class="token punctuation">;</span>
+
+<span class="token comment">// الأب لكل الـ Controllers التي تحتاج أن تعرف «من المستخدم؟»</span>
+<span class="token keyword">public</span> <span class="token keyword">abstract</span> <span class="token keyword">class</span> <span class="token class-name">AppController</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">ControllerBase</span></span>
+<span class="token punctuation">{</span>
+    <span class="token comment">// رقم المستخدم الذي دخل (من الـ Cookie)</span>
+    <span class="token keyword">protected</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> CurrentUserId <span class="token operator">=></span> <span class="token keyword">int</span><span class="token punctuation">.</span><span class="token function">Parse</span><span class="token punctuation">(</span>User<span class="token punctuation">.</span><span class="token function">FindFirstValue</span><span class="token punctuation">(</span>ClaimTypes<span class="token punctuation">.</span>NameIdentifier<span class="token punctuation">)</span><span class="token operator">!</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token comment">// الدور: Admin أو Coach أو Participant</span>
+    <span class="token keyword">protected</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> CurrentRole <span class="token operator">=></span> User<span class="token punctuation">.</span><span class="token function">FindFirstValue</span><span class="token punctuation">(</span>ClaimTypes<span class="token punctuation">.</span>Role<span class="token punctuation">)</span><span class="token operator">!</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>الكلمة</th><th>المعنى</th></tr></thead><tbody><tr><td><code>abstract</code></td><td>لا نستعمل هذا الـ class وحده. فقط نرث منه</td></tr><tr><td><code>: ControllerBase</code></td><td>هو نفسه يرث من <code>ControllerBase</code></td></tr><tr><td><code>protected</code></td><td>الأبناء فقط يرونه</td></tr><tr><td><code>=&gt;</code></td><td>خاصية تُحسب في كل مرة نقرأها</td></tr></tbody></table></div><p>غيّر <code>UsersController</code> حتى يرث من <code>AppController</code>، واستعمل <code>CurrentUserId</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Controllers/UsersController.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code><span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Route</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token string">"api/users"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+<span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Authorize</span><span class="token attribute-arguments"><span class="token punctuation">(</span>Roles <span class="token operator">=</span> Roles<span class="token punctuation">.</span>Admin<span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>   <span class="token comment">// كل هذا الـ Controller للمدير فقط</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">UsersController</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">AppController</span></span></code></pre></div><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Controllers/UsersController.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>        <span class="token comment">// المدير لا يحذف نفسه</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>id <span class="token operator">==</span> CurrentUserId<span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token function">BadRequest</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token punctuation">{</span> message <span class="token operator">=</span> <span class="token string">"لا يمكنك حذف حسابك"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span></code></pre></div><p>واحذف من أوله السطر <code>using System.Security.Claims;</code>.</p>
+<h2 id="الخطوة-3-الـ-viewmodels"><a class="anchor" href="#الخطوة-3-الـ-viewmodels" aria-hidden="true" tabindex="-1">#</a>الخطوة 3: الـ ViewModels</h2><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">ViewModels/RegisterRequest.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code><span class="token keyword">namespace</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>ViewModels</span><span class="token punctuation">;</span>
+
+<span class="token comment">// المشترك يرسل رقم الدورة فقط. من هو؟ نعرف ذلك من الـ Cookie</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">RegisterRequest</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> CourseId <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre></div><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">ViewModels/MyCourseViewModel.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code><span class="token keyword">namespace</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>ViewModels</span><span class="token punctuation">;</span>
+
+<span class="token comment">// دورة سجّل فيها المشترك: رقم التسجيل + معلومات الدورة</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">MyCourseViewModel</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> RegistrationId <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name">CourseViewModel</span> Course <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token keyword">new</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre></div><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">ViewModels/ParticipantViewModel.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code><span class="token keyword">namespace</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>ViewModels</span><span class="token punctuation">;</span>
+
+<span class="token comment">// مشترك في دورة: يراه المدير</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">ParticipantViewModel</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> RegistrationId <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> FullName <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> Phone <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> RegisteredAt <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span> <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre></div><div class="callout note"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ملاحظة</span><span class="c-title">ViewModel داخل ViewModel</span></div><div class="c-body"><p><code>MyCourseViewModel</code> <strong>يحتوي</strong> على <code>CourseViewModel</code> كامل. هذا اسمه <strong>Composition</strong> (تركيب). لا نكرّر خصائص الدورة، بل نستعمل ما بنيناه في الدرس 2.</p>
+</div></div><h2 id="الخطوة-4-خدمة-التسجيلات"><a class="anchor" href="#الخطوة-4-خدمة-التسجيلات" aria-hidden="true" tabindex="-1">#</a>الخطوة 4: خدمة التسجيلات</h2><p>نريد أن نستعمل أمر <code>SelectCourses</code> والدالة <code>ReadCourse</code> من <code>DbCourseService</code>. لذلك غيّرهما من <code>private</code> إلى <code>public</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Services/DbCourseService.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>    <span class="token comment">// public: لأن RegistrationService يستعمله أيضًا</span>
+    <span class="token keyword">public</span> <span class="token keyword">const</span> <span class="token class-name"><span class="token keyword">string</span></span> SelectCourses <span class="token operator">=</span> @"</code></pre></div><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Services/DbCourseService.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>    <span class="token keyword">public</span> <span class="token keyword">static</span> <span class="token return-type class-name">CourseViewModel</span> <span class="token function">ReadCourse</span><span class="token punctuation">(</span><span class="token class-name">SqlDataReader</span> reader<span class="token punctuation">)</span></code></pre></div><p>ثم أضف في <code>Services</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Services/RegistrationService.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code><span class="token keyword">using</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>ViewModels</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">Microsoft<span class="token punctuation">.</span>Data<span class="token punctuation">.</span>SqlClient</span><span class="token punctuation">;</span>
+
+<span class="token keyword">namespace</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>Services</span><span class="token punctuation">;</span>
+
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">RegistrationService</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name"><span class="token keyword">string</span></span> _connectionString<span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">RegistrationService</span><span class="token punctuation">(</span><span class="token class-name">IConfiguration</span> configuration<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        _connectionString <span class="token operator">=</span> configuration<span class="token punctuation">.</span><span class="token function">GetConnectionString</span><span class="token punctuation">(</span><span class="token string">"MatnasDb"</span><span class="token punctuation">)</span><span class="token operator">!</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// تسجيل مشترك لدورة. يرجع نص خطأ، أو "" إذا نجح</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span><span class="token keyword">string</span><span class="token punctuation">></span></span> <span class="token function">RegisterAsync</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> participantId<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">int</span></span> courseId<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> connection <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlConnection</span><span class="token punctuation">(</span>_connectionString<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">await</span> connection<span class="token punctuation">.</span><span class="token function">OpenAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token comment">// قاعدة 1: الدورة موجودة</span>
+        <span class="token comment">// قاعدة 2: يوجد مكان شاغر</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> courseCommand <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlCommand</span><span class="token punctuation">(</span><span class="token string">@"
+            SELECT Capacity,
+                   (SELECT COUNT(*) FROM Registrations WHERE CourseId = @courseId) AS RegisteredCount
+            FROM Courses WHERE Id = @courseId"</span><span class="token punctuation">,</span> connection<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        courseCommand<span class="token punctuation">.</span>Parameters<span class="token punctuation">.</span><span class="token function">AddWithValue</span><span class="token punctuation">(</span><span class="token string">"@courseId"</span><span class="token punctuation">,</span> courseId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token punctuation">(</span><span class="token class-name">SqlDataReader</span> reader <span class="token operator">=</span> <span class="token keyword">await</span> courseCommand<span class="token punctuation">.</span><span class="token function">ExecuteReaderAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token keyword">await</span> reader<span class="token punctuation">.</span><span class="token function">ReadAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                <span class="token keyword">return</span> <span class="token string">"الدورة غير موجودة"</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+            <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"RegisteredCount"</span><span class="token punctuation">]</span> <span class="token operator">>=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"Capacity"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+            <span class="token punctuation">{</span>
+                <span class="token keyword">return</span> <span class="token string">"عذرًا، الدورة ممتلئة"</span><span class="token punctuation">;</span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment">// قاعدة 3: لا تسجيل مرتين (UNIQUE في قاعدة البيانات يمنع ذلك)</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> insert <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlCommand</span><span class="token punctuation">(</span>
+            <span class="token string">"INSERT INTO Registrations (ParticipantId, CourseId) VALUES (@participantId, @courseId)"</span><span class="token punctuation">,</span>
+            connection<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        insert<span class="token punctuation">.</span>Parameters<span class="token punctuation">.</span><span class="token function">AddWithValue</span><span class="token punctuation">(</span><span class="token string">"@participantId"</span><span class="token punctuation">,</span> participantId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        insert<span class="token punctuation">.</span>Parameters<span class="token punctuation">.</span><span class="token function">AddWithValue</span><span class="token punctuation">(</span><span class="token string">"@courseId"</span><span class="token punctuation">,</span> courseId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">try</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">await</span> insert<span class="token punctuation">.</span><span class="token function">ExecuteNonQueryAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">catch</span> <span class="token punctuation">(</span><span class="token class-name">SqlException</span> ex<span class="token punctuation">)</span> <span class="token keyword">when</span> <span class="token punctuation">(</span>ex<span class="token punctuation">.</span>Number <span class="token operator">==</span> <span class="token number">2627</span> <span class="token operator">||</span> ex<span class="token punctuation">.</span>Number <span class="token operator">==</span> <span class="token number">2601</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token string">"أنت مسجّل في هذه الدورة مسبقًا"</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> <span class="token string">""</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// دورات المشترك (JOIN بين Courses و Registrations)</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span>List<span class="token punctuation">&lt;</span>MyCourseViewModel<span class="token punctuation">></span><span class="token punctuation">></span></span> <span class="token function">GetMineAsync</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> participantId<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> connection <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlConnection</span><span class="token punctuation">(</span>_connectionString<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">await</span> connection<span class="token punctuation">.</span><span class="token function">OpenAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token class-name"><span class="token keyword">string</span></span> sql <span class="token operator">=</span> DbCourseService<span class="token punctuation">.</span>SelectCourses <span class="token operator">+</span> <span class="token string">@"
+            JOIN Registrations reg ON reg.CourseId = c.Id
+            WHERE reg.ParticipantId = @participantId
+            ORDER BY c.Id"</span><span class="token punctuation">;</span>
+        <span class="token comment">// نحتاج أيضًا رقم التسجيل: نضيفه للأعمدة</span>
+        sql <span class="token operator">=</span> sql<span class="token punctuation">.</span><span class="token function">Replace</span><span class="token punctuation">(</span><span class="token string">"SELECT c.Id,"</span><span class="token punctuation">,</span> <span class="token string">"SELECT reg.Id AS RegistrationId, c.Id,"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> command <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlCommand</span><span class="token punctuation">(</span>sql<span class="token punctuation">,</span> connection<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        command<span class="token punctuation">.</span>Parameters<span class="token punctuation">.</span><span class="token function">AddWithValue</span><span class="token punctuation">(</span><span class="token string">"@participantId"</span><span class="token punctuation">,</span> participantId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token class-name"><span class="token keyword">var</span></span> result <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">List<span class="token punctuation">&lt;</span>MyCourseViewModel<span class="token punctuation">></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name">SqlDataReader</span> reader <span class="token operator">=</span> <span class="token keyword">await</span> command<span class="token punctuation">.</span><span class="token function">ExecuteReaderAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">while</span> <span class="token punctuation">(</span><span class="token keyword">await</span> reader<span class="token punctuation">.</span><span class="token function">ReadAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            result<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token constructor-invocation class-name">MyCourseViewModel</span>
+            <span class="token punctuation">{</span>
+                RegistrationId <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"RegistrationId"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                Course <span class="token operator">=</span> DbCourseService<span class="token punctuation">.</span><span class="token function">ReadCourse</span><span class="token punctuation">(</span>reader<span class="token punctuation">)</span>
+            <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> result<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// المشتركون في دورة معيّنة</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span>List<span class="token punctuation">&lt;</span>ParticipantViewModel<span class="token punctuation">></span><span class="token punctuation">></span></span> <span class="token function">GetByCourseAsync</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> courseId<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> connection <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlConnection</span><span class="token punctuation">(</span>_connectionString<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">await</span> connection<span class="token punctuation">.</span><span class="token function">OpenAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> command <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlCommand</span><span class="token punctuation">(</span><span class="token string">@"
+            SELECT r.Id, u.FullName, u.Phone, r.RegisteredAt
+            FROM Registrations r
+            JOIN Users u ON u.Id = r.ParticipantId
+            WHERE r.CourseId = @courseId
+            ORDER BY u.FullName"</span><span class="token punctuation">,</span> connection<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        command<span class="token punctuation">.</span>Parameters<span class="token punctuation">.</span><span class="token function">AddWithValue</span><span class="token punctuation">(</span><span class="token string">"@courseId"</span><span class="token punctuation">,</span> courseId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token class-name"><span class="token keyword">var</span></span> result <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">List<span class="token punctuation">&lt;</span>ParticipantViewModel<span class="token punctuation">></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name">SqlDataReader</span> reader <span class="token operator">=</span> <span class="token keyword">await</span> command<span class="token punctuation">.</span><span class="token function">ExecuteReaderAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">while</span> <span class="token punctuation">(</span><span class="token keyword">await</span> reader<span class="token punctuation">.</span><span class="token function">ReadAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            result<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token constructor-invocation class-name">ParticipantViewModel</span>
+            <span class="token punctuation">{</span>
+                RegistrationId <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"Id"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                FullName <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">string</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"FullName"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                Phone <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">string</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"Phone"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                RegisteredAt <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>DateTime<span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"RegisteredAt"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token string">"yyyy-MM-dd"</span><span class="token punctuation">)</span>
+            <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> result<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// إلغاء تسجيل. المشترك يلغي تسجيله فقط، والمدير يلغي أي تسجيل</span>
+    <span class="token comment">// participantId = null يعني: المدير</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span><span class="token keyword">bool</span><span class="token punctuation">></span></span> <span class="token function">CancelAsync</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> registrationId<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">?</span></span> participantId<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> connection <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlConnection</span><span class="token punctuation">(</span>_connectionString<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">await</span> connection<span class="token punctuation">.</span><span class="token function">OpenAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> command <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlCommand</span><span class="token punctuation">(</span><span class="token string">@"
+            DELETE FROM Registrations
+            WHERE Id = @id AND (@participantId IS NULL OR ParticipantId = @participantId)"</span><span class="token punctuation">,</span> connection<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        command<span class="token punctuation">.</span>Parameters<span class="token punctuation">.</span><span class="token function">AddWithValue</span><span class="token punctuation">(</span><span class="token string">"@id"</span><span class="token punctuation">,</span> registrationId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        command<span class="token punctuation">.</span>Parameters<span class="token punctuation">.</span><span class="token function">AddWithValue</span><span class="token punctuation">(</span><span class="token string">"@participantId"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token keyword">object</span><span class="token punctuation">?</span><span class="token punctuation">)</span>participantId <span class="token operator">??</span> DBNull<span class="token punctuation">.</span>Value<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">return</span> <span class="token keyword">await</span> command<span class="token punctuation">.</span><span class="token function">ExecuteNonQueryAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>الدالة</th><th>ماذا تفعل؟</th></tr></thead><tbody><tr><td><code>RegisterAsync</code></td><td>تفحص القواعد، ثم <code>INSERT</code>. ترجع نص خطأ، أو <code>&quot;&quot;</code> إذا نجح</td></tr><tr><td><code>GetMineAsync</code></td><td><code>SelectCourses</code> مع <code>JOIN</code> على التسجيلات</td></tr><tr><td><code>GetByCourseAsync</code></td><td>أسماء المشتركين في دورة وهواتفهم</td></tr><tr><td><code>CancelAsync</code></td><td><code>DELETE</code>. إذا كان <code>participantId</code> موجودًا، يحذف فقط تسجيلًا لهذا المشترك</td></tr></tbody></table></div><div class="callout note"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ملاحظة</span><span class="c-title">كيف تمنع CancelAsync إلغاء تسجيل الآخرين؟</span></div><div class="c-body"><p>الشرط <code>ParticipantId = @participantId</code> داخل <code>DELETE</code>. إذا حاولت سارة أن تلغي تسجيل نور، لا يتطابق أي سطر، فترجع الدالة <code>false</code>، والـ Controller يرد <strong>404</strong>. لا نقول «ممنوع»، حتى لا يعرف أحد أن هذا التسجيل موجود.</p>
+</div></div><p>سجّل الخدمة في <code>Program.cs</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Program.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>builder<span class="token punctuation">.</span>Services<span class="token punctuation">.</span><span class="token generic-method"><span class="token function">AddScoped</span><span class="token generic class-name"><span class="token punctuation">&lt;</span>RegistrationService<span class="token punctuation">></span></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div><h2 id="الخطوة-5-الـ-controller"><a class="anchor" href="#الخطوة-5-الـ-controller" aria-hidden="true" tabindex="-1">#</a>الخطوة 5: الـ Controller</h2><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Controllers/RegistrationsController.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code><span class="token keyword">using</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>Models</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>Services</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>ViewModels</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">Microsoft<span class="token punctuation">.</span>AspNetCore<span class="token punctuation">.</span>Authorization</span><span class="token punctuation">;</span>
+<span class="token keyword">using</span> <span class="token namespace">Microsoft<span class="token punctuation">.</span>AspNetCore<span class="token punctuation">.</span>Mvc</span><span class="token punctuation">;</span>
+
+<span class="token keyword">namespace</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>Controllers</span><span class="token punctuation">;</span>
+
+<span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">ApiController</span></span><span class="token punctuation">]</span>
+<span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Route</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token string">"api/registrations"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">RegistrationsController</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">AppController</span></span>   <span class="token comment">// نرث CurrentUserId و CurrentRole</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name">RegistrationService</span> _service<span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">RegistrationsController</span><span class="token punctuation">(</span><span class="token class-name">RegistrationService</span> service<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        _service <span class="token operator">=</span> service<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// POST api/registrations — المشترك يسجّل نفسه</span>
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">HttpPost</span></span><span class="token punctuation">]</span>
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Authorize</span><span class="token attribute-arguments"><span class="token punctuation">(</span>Roles <span class="token operator">=</span> Roles<span class="token punctuation">.</span>Participant<span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span>IActionResult<span class="token punctuation">></span></span> <span class="token function">Register</span><span class="token punctuation">(</span><span class="token class-name">RegisterRequest</span> request<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name"><span class="token keyword">string</span></span> error <span class="token operator">=</span> <span class="token keyword">await</span> _service<span class="token punctuation">.</span><span class="token function">RegisterAsync</span><span class="token punctuation">(</span>CurrentUserId<span class="token punctuation">,</span> request<span class="token punctuation">.</span>CourseId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>error <span class="token operator">!=</span> <span class="token string">""</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token function">BadRequest</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token punctuation">{</span> message <span class="token operator">=</span> error <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> <span class="token function">StatusCode</span><span class="token punctuation">(</span><span class="token number">201</span><span class="token punctuation">,</span> <span class="token keyword">new</span> <span class="token punctuation">{</span> message <span class="token operator">=</span> <span class="token string">"تم التسجيل بنجاح"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// GET api/registrations/mine — دوراتي</span>
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">HttpGet</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token string">"mine"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Authorize</span><span class="token attribute-arguments"><span class="token punctuation">(</span>Roles <span class="token operator">=</span> Roles<span class="token punctuation">.</span>Participant<span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span>IActionResult<span class="token punctuation">></span></span> <span class="token function">GetMine</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name">List<span class="token punctuation">&lt;</span>MyCourseViewModel<span class="token punctuation">></span></span> courses <span class="token operator">=</span> <span class="token keyword">await</span> _service<span class="token punctuation">.</span><span class="token function">GetMineAsync</span><span class="token punctuation">(</span>CurrentUserId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token function">Ok</span><span class="token punctuation">(</span>courses<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// GET api/registrations?courseId=1 — المشتركون في دورة (للمدير)</span>
+    <span class="token punctuation">[</span>HttpGet<span class="token punctuation">]</span>
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Authorize</span><span class="token attribute-arguments"><span class="token punctuation">(</span>Roles <span class="token operator">=</span> Roles<span class="token punctuation">.</span>Admin<span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span>IActionResult<span class="token punctuation">></span></span> <span class="token function">GetByCourse</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> courseId<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token class-name">List<span class="token punctuation">&lt;</span>ParticipantViewModel<span class="token punctuation">></span></span> participants <span class="token operator">=</span> <span class="token keyword">await</span> _service<span class="token punctuation">.</span><span class="token function">GetByCourseAsync</span><span class="token punctuation">(</span>courseId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token function">Ok</span><span class="token punctuation">(</span>participants<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// DELETE api/registrations/5 — إلغاء تسجيل</span>
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">HttpDelete</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token string">"{id}"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Authorize</span><span class="token attribute-arguments"><span class="token punctuation">(</span>Roles <span class="token operator">=</span> Roles<span class="token punctuation">.</span>Participant <span class="token operator">+</span> <span class="token string">","</span> <span class="token operator">+</span> Roles<span class="token punctuation">.</span>Admin<span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>   <span class="token comment">// أحد الدورَين</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span>IActionResult<span class="token punctuation">></span></span> <span class="token function">Cancel</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> id<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token comment">// المشترك: فقط تسجيلاته. المدير: كل التسجيلات</span>
+        <span class="token class-name"><span class="token keyword">int</span><span class="token punctuation">?</span></span> participantId <span class="token operator">=</span> CurrentRole <span class="token operator">==</span> <span class="token class-name">Roles<span class="token punctuation">.</span>Participant <span class="token punctuation">?</span></span> CurrentUserId <span class="token punctuation">:</span> <span class="token keyword">null</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token keyword">await</span> _service<span class="token punctuation">.</span><span class="token function">CancelAsync</span><span class="token punctuation">(</span>id<span class="token punctuation">,</span> participantId<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token function">NotFound</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token punctuation">{</span> message <span class="token operator">=</span> <span class="token string">"التسجيل غير موجود"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> <span class="token function">NoContent</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre></div><p><code>Roles.Participant + &quot;,&quot; + Roles.Admin</code> يعني: <strong>أحد</strong> الدورين يكفي.</p>
+<div class="callout check"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تحقّق</span></div><div class="c-body"><p>أضف إلى <code>MatnasApi.http</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">MatnasApi.http</span><span class="code-lang">HTTP</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-http"><code>### 14) تسجيل لدورة بدون دخول ← 401
+POST {{host}}/api/registrations
+<span class="token header"><span class="token header-name keyword">Content-Type</span><span class="token punctuation">:</span> <span class="token header-value">application/json</span></span>
+<span class="token application-json">
+<span class="token punctuation">{</span>
+  <span class="token property">"courseId"</span><span class="token operator">:</span> <span class="token number">3</span>
+<span class="token punctuation">}</span></span></code></pre></div><p>الرد <strong>401</strong>. لا تسجيل بدون دخول. باقي الطلبات نجرّبها من المتصفح بعد الدخول.</p>
+</div></div><h2 id="الخطوة-6-الواجهة-apijs-وsessionjs"><a class="anchor" href="#الخطوة-6-الواجهة-apijs-وsessionjs" aria-hidden="true" tabindex="-1">#</a>الخطوة 6: الواجهة: api.js وsession.js</h2><p>أضف إلى <code>api.js</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/api.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code>    <span class="token comment">// ===== التسجيل للدورات =====</span>
+    <span class="token keyword">static</span> <span class="token function">register</span><span class="token punctuation">(</span><span class="token parameter">courseId</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> Api<span class="token punctuation">.</span><span class="token function">request</span><span class="token punctuation">(</span><span class="token string">"POST"</span><span class="token punctuation">,</span> <span class="token string">"/api/registrations"</span><span class="token punctuation">,</span> <span class="token punctuation">{</span> <span class="token literal-property property">courseId</span><span class="token operator">:</span> courseId <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">static</span> <span class="token function">getMyCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> Api<span class="token punctuation">.</span><span class="token function">request</span><span class="token punctuation">(</span><span class="token string">"GET"</span><span class="token punctuation">,</span> <span class="token string">"/api/registrations/mine"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">static</span> <span class="token function">getParticipants</span><span class="token punctuation">(</span><span class="token parameter">courseId</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> Api<span class="token punctuation">.</span><span class="token function">request</span><span class="token punctuation">(</span><span class="token string">"GET"</span><span class="token punctuation">,</span> <span class="token string">"/api/registrations?courseId="</span> <span class="token operator">+</span> courseId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token keyword">static</span> <span class="token function">cancelRegistration</span><span class="token punctuation">(</span><span class="token parameter">registrationId</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> Api<span class="token punctuation">.</span><span class="token function">request</span><span class="token punctuation">(</span><span class="token string">"DELETE"</span><span class="token punctuation">,</span> <span class="token string">"/api/registrations/"</span> <span class="token operator">+</span> registrationId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span></code></pre></div><p>في <code>session.js</code> أضف الرابط «دوراتي» للمشترك، وصفحته الأولى:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/session.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code>    <span class="token keyword">static</span> links <span class="token operator">=</span> <span class="token punctuation">[</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">href</span><span class="token operator">:</span> <span class="token string">"index.html"</span><span class="token punctuation">,</span> <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">"الدورات"</span><span class="token punctuation">,</span> <span class="token literal-property property">role</span><span class="token operator">:</span> <span class="token string">"All"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">href</span><span class="token operator">:</span> <span class="token string">"my.html"</span><span class="token punctuation">,</span> <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">"دوراتي"</span><span class="token punctuation">,</span> <span class="token literal-property property">role</span><span class="token operator">:</span> <span class="token string">"Participant"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">href</span><span class="token operator">:</span> <span class="token string">"admin.html"</span><span class="token punctuation">,</span> <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">"إدارة الدورات"</span><span class="token punctuation">,</span> <span class="token literal-property property">role</span><span class="token operator">:</span> <span class="token string">"Admin"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">href</span><span class="token operator">:</span> <span class="token string">"users.html"</span><span class="token punctuation">,</span> <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">"المستخدمون"</span><span class="token punctuation">,</span> <span class="token literal-property property">role</span><span class="token operator">:</span> <span class="token string">"Admin"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">href</span><span class="token operator">:</span> <span class="token string">"login.html"</span><span class="token punctuation">,</span> <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">"دخول"</span><span class="token punctuation">,</span> <span class="token literal-property property">role</span><span class="token operator">:</span> <span class="token string">"Guest"</span> <span class="token punctuation">}</span><span class="token punctuation">,</span>
+        <span class="token punctuation">{</span> <span class="token literal-property property">href</span><span class="token operator">:</span> <span class="token string">"signup.html"</span><span class="token punctuation">,</span> <span class="token literal-property property">text</span><span class="token operator">:</span> <span class="token string">"حساب جديد"</span><span class="token punctuation">,</span> <span class="token literal-property property">role</span><span class="token operator">:</span> <span class="token string">"Guest"</span> <span class="token punctuation">}</span>
+    <span class="token punctuation">]</span><span class="token punctuation">;</span></code></pre></div><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/session.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code>    <span class="token keyword">static</span> <span class="token function">homeFor</span><span class="token punctuation">(</span><span class="token parameter">role</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>role <span class="token operator">===</span> <span class="token string">"Admin"</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token string">"admin.html"</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>role <span class="token operator">===</span> <span class="token string">"Participant"</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token string">"my.html"</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> <span class="token string">"index.html"</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span></code></pre></div><h2 id="الخطوة-7-البطاقة-حسب-المستخدم"><a class="anchor" href="#الخطوة-7-البطاقة-حسب-المستخدم" aria-hidden="true" tabindex="-1">#</a>الخطوة 7: البطاقة حسب المستخدم</h2><p>افتح <code>js/pages/index.js</code>، احذف كل ما فيه، والصق:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/pages/index.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code><span class="token comment">// ====== 1) دالة مساعدة: عنصر جديد مع نص ======</span>
+<span class="token comment">// textContent يعرض النص كما هو (آمن)، ولا يشغّل أي HTML بداخله</span>
+<span class="token keyword">function</span> <span class="token function">createElement</span><span class="token punctuation">(</span><span class="token parameter">tag<span class="token punctuation">,</span> text<span class="token punctuation">,</span> className</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> element <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">createElement</span><span class="token punctuation">(</span>tag<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    element<span class="token punctuation">.</span>textContent <span class="token operator">=</span> text<span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>className<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        element<span class="token punctuation">.</span>className <span class="token operator">=</span> className<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> element<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">let</span> myCourseIds <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span><span class="token punctuation">;</span>   <span class="token comment">// أرقام الدورات التي سجّل فيها المشترك</span>
+
+<span class="token comment">// ====== 2) بطاقة لدورة واحدة ======</span>
+<span class="token keyword">function</span> <span class="token function">createCard</span><span class="token punctuation">(</span><span class="token parameter">course</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> card <span class="token operator">=</span> <span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"div"</span><span class="token punctuation">,</span> <span class="token string">""</span><span class="token punctuation">,</span> <span class="token string">"card"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> isFull <span class="token operator">=</span> course<span class="token punctuation">.</span>freeSeats <span class="token operator">&lt;=</span> <span class="token number">0</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>isFull<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        card<span class="token punctuation">.</span>classList<span class="token punctuation">.</span><span class="token function">add</span><span class="token punctuation">(</span><span class="token string">"full"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"h3"</span><span class="token punctuation">,</span> course<span class="token punctuation">.</span>name<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"p"</span><span class="token punctuation">,</span> <span class="token string">"المدرّب: "</span> <span class="token operator">+</span> course<span class="token punctuation">.</span>coachName<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"p"</span><span class="token punctuation">,</span> course<span class="token punctuation">.</span>day <span class="token operator">+</span> <span class="token string">" - الساعة "</span> <span class="token operator">+</span> course<span class="token punctuation">.</span>startTime<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"p"</span><span class="token punctuation">,</span> <span class="token string">"المكان: "</span> <span class="token operator">+</span> course<span class="token punctuation">.</span>branchName<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"p"</span><span class="token punctuation">,</span> <span class="token string">"السعر: "</span> <span class="token operator">+</span> course<span class="token punctuation">.</span>price <span class="token operator">+</span> <span class="token string">" ₪"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"p"</span><span class="token punctuation">,</span> isFull <span class="token operator">?</span> <span class="token string">"الدورة ممتلئة"</span> <span class="token operator">:</span> <span class="token string">"أماكن شاغرة: "</span> <span class="token operator">+</span> course<span class="token punctuation">.</span>freeSeats<span class="token punctuation">,</span> <span class="token string">"seats"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createAction</span><span class="token punctuation">(</span>course<span class="token punctuation">,</span> isFull<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> card<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// ====== 3) أسفل البطاقة: ماذا يرى كل مستخدم؟ ======</span>
+<span class="token keyword">function</span> <span class="token function">createAction</span><span class="token punctuation">(</span><span class="token parameter">course<span class="token punctuation">,</span> isFull</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> user <span class="token operator">=</span> Session<span class="token punctuation">.</span>user<span class="token punctuation">;</span>
+
+    <span class="token comment">// زائر: رابط للدخول</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>user <span class="token operator">===</span> <span class="token keyword">null</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">const</span> link <span class="token operator">=</span> <span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"a"</span><span class="token punctuation">,</span> <span class="token string">"ادخل لتسجّل"</span><span class="token punctuation">,</span> <span class="token string">"action"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        link<span class="token punctuation">.</span>href <span class="token operator">=</span> <span class="token string">"login.html"</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> link<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// مشترك: زر تسجيل، أو «مسجّل»</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>user<span class="token punctuation">.</span>role <span class="token operator">===</span> <span class="token string">"Participant"</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>myCourseIds<span class="token punctuation">.</span><span class="token function">includes</span><span class="token punctuation">(</span>course<span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"p"</span><span class="token punctuation">,</span> <span class="token string">"✓ أنت مسجّل"</span><span class="token punctuation">,</span> <span class="token string">"action done"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">const</span> button <span class="token operator">=</span> <span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"button"</span><span class="token punctuation">,</span> <span class="token string">"سجّلني"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        button<span class="token punctuation">.</span>disabled <span class="token operator">=</span> isFull<span class="token punctuation">;</span>
+        button<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">register</span><span class="token punctuation">(</span>course<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> button<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// مدير أو مدرّب: لا شيء</span>
+    <span class="token keyword">return</span> <span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"span"</span><span class="token punctuation">,</span> <span class="token string">""</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// ====== 4) التسجيل (POST) ======</span>
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">register</span><span class="token punctuation">(</span><span class="token parameter">course</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> answer <span class="token operator">=</span> <span class="token keyword">await</span> Api<span class="token punctuation">.</span><span class="token function">register</span><span class="token punctuation">(</span>course<span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">alert</span><span class="token punctuation">(</span>answer<span class="token punctuation">.</span>result<span class="token punctuation">.</span>message<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">await</span> <span class="token function">loadCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// ====== 5) عرض كل البطاقات ======</span>
+<span class="token keyword">function</span> <span class="token function">showCourses</span><span class="token punctuation">(</span><span class="token parameter">list</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> container <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"courses"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    container<span class="token punctuation">.</span>innerHTML <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>   <span class="token comment">// نمسح البطاقات القديمة</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> course <span class="token keyword">of</span> list<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        container<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createCard</span><span class="token punctuation">(</span>course<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// ====== 6) تحميل الدورات من الخادم ======</span>
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">loadCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">try</span> <span class="token punctuation">{</span>
+        <span class="token comment">// المشترك: نعرف أولًا في أي دورات سجّل</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>Session<span class="token punctuation">.</span>user <span class="token operator">!==</span> <span class="token keyword">null</span> <span class="token operator">&amp;&amp;</span> Session<span class="token punctuation">.</span>user<span class="token punctuation">.</span>role <span class="token operator">===</span> <span class="token string">"Participant"</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">const</span> mine <span class="token operator">=</span> <span class="token keyword">await</span> Api<span class="token punctuation">.</span><span class="token function">getMyCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            myCourseIds <span class="token operator">=</span> mine<span class="token punctuation">.</span>result<span class="token punctuation">.</span><span class="token function">map</span><span class="token punctuation">(</span><span class="token parameter">item</span> <span class="token operator">=></span> item<span class="token punctuation">.</span>course<span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">const</span> answer <span class="token operator">=</span> <span class="token keyword">await</span> Api<span class="token punctuation">.</span><span class="token function">getCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">showCourses</span><span class="token punctuation">(</span>answer<span class="token punctuation">.</span>result<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span> <span class="token keyword">catch</span> <span class="token punctuation">(</span>error<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token comment">// fetch يفشل إذا كان الخادم لا يعمل</span>
+        document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"courses"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"تعذّر تحميل الدورات. هل الخادم يعمل؟"</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// ====== 7) نقطة البداية ======</span>
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">start</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">await</span> Session<span class="token punctuation">.</span><span class="token function">load</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// أولًا: من المستخدم؟</span>
+    <span class="token keyword">await</span> <span class="token function">loadCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>    <span class="token comment">// ثانيًا: البطاقات حسب المستخدم</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">start</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>المستخدم</th><th>أسفل البطاقة</th></tr></thead><tbody><tr><td>زائر</td><td>رابط «ادخل لتسجّل»</td></tr><tr><td>مشترك، غير مسجّل</td><td>زر «سجّلني». معطّل إذا كانت الدورة ممتلئة</td></tr><tr><td>مشترك، مسجّل</td><td>«✓ أنت مسجّل»</td></tr><tr><td>مدرّب أو مدير</td><td>لا شيء</td></tr></tbody></table></div><div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">الترتيب في start</span></div><div class="c-body"><p>يجب أن نعرف <strong>من المستخدم</strong> قبل أن نرسم البطاقات. لذلك <code>await Session.load()</code> أولًا، ثم <code>loadCourses()</code>.</p>
+</div></div><p>أضف إلى <code>style.css</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/css/style.css</span><span class="code-lang">CSS</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-css"><code><span class="token selector">.card .action</span> <span class="token punctuation">{</span>
+    <span class="token property">display</span><span class="token punctuation">:</span> inline-block<span class="token punctuation">;</span>
+    <span class="token property">margin-top</span><span class="token punctuation">:</span> 8px<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">.card .done</span> <span class="token punctuation">{</span>
+    <span class="token property">color</span><span class="token punctuation">:</span> #15803d<span class="token punctuation">;</span>
+    <span class="token property">font-weight</span><span class="token punctuation">:</span> bold<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token selector">button:disabled</span> <span class="token punctuation">{</span>
+    <span class="token property">background</span><span class="token punctuation">:</span> #94a3b8<span class="token punctuation">;</span>
+    <span class="token property">cursor</span><span class="token punctuation">:</span> not-allowed<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre></div><h2 id="الخطوة-8-صفحة-دوراتي"><a class="anchor" href="#الخطوة-8-صفحة-دوراتي" aria-hidden="true" tabindex="-1">#</a>الخطوة 8: صفحة «دوراتي»</h2><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/my.html</span><span class="code-lang">HTML</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-markup"><code><span class="token doctype"><span class="token punctuation">&lt;!</span><span class="token doctype-tag">DOCTYPE</span> <span class="token name">html</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>html</span> <span class="token attr-name">lang</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>ar<span class="token punctuation">"</span></span> <span class="token attr-name">dir</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>rtl<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>head</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">charset</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>UTF-8<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>meta</span> <span class="token attr-name">name</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>viewport<span class="token punctuation">"</span></span> <span class="token attr-name">content</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>width=device-width, initial-scale=1.0<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>title</span><span class="token punctuation">></span></span>دوراتي | المركز الجماهيري<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>title</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>icon<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>data:,<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>link</span> <span class="token attr-name">rel</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>stylesheet<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>css/style.css<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>head</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>body</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>header</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>top<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>brand<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>index.html<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>المركز الجماهيري<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>nav</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>nav<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>nav</span><span class="token punctuation">></span></span>   <span class="token comment">&lt;!-- يُملأ من session.js حسب الدور --></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>header</span><span class="token punctuation">></span></span>
+
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>main</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h1</span><span class="token punctuation">></span></span>دوراتي<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h1</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>lead<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>الدورات التي سجّلت فيها.<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>courses<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>grid<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>message<span class="token punctuation">"</span></span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>message<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>main</span><span class="token punctuation">></span></span>
+
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>js/api.js<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>js/session.js<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>js/pages/my.js<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>body</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>html</span><span class="token punctuation">></span></span></code></pre></div><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/pages/my.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code><span class="token comment">// ====== 1) دالة مساعدة: عنصر جديد مع نص ======</span>
+<span class="token keyword">function</span> <span class="token function">createElement</span><span class="token punctuation">(</span><span class="token parameter">tag<span class="token punctuation">,</span> text<span class="token punctuation">,</span> className</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> element <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">createElement</span><span class="token punctuation">(</span>tag<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    element<span class="token punctuation">.</span>textContent <span class="token operator">=</span> text<span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>className<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        element<span class="token punctuation">.</span>className <span class="token operator">=</span> className<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">return</span> element<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// ====== 2) بطاقة لدورة سجّلت فيها ======</span>
+<span class="token keyword">function</span> <span class="token function">createCard</span><span class="token punctuation">(</span><span class="token parameter">item</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> course <span class="token operator">=</span> item<span class="token punctuation">.</span>course<span class="token punctuation">;</span>
+    <span class="token keyword">const</span> card <span class="token operator">=</span> <span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"div"</span><span class="token punctuation">,</span> <span class="token string">""</span><span class="token punctuation">,</span> <span class="token string">"card"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"h3"</span><span class="token punctuation">,</span> course<span class="token punctuation">.</span>name<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"p"</span><span class="token punctuation">,</span> <span class="token string">"المدرّب: "</span> <span class="token operator">+</span> course<span class="token punctuation">.</span>coachName<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"p"</span><span class="token punctuation">,</span> course<span class="token punctuation">.</span>day <span class="token operator">+</span> <span class="token string">" - الساعة "</span> <span class="token operator">+</span> course<span class="token punctuation">.</span>startTime<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"p"</span><span class="token punctuation">,</span> <span class="token string">"المكان: "</span> <span class="token operator">+</span> course<span class="token punctuation">.</span>branchName<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">const</span> button <span class="token operator">=</span> <span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"button"</span><span class="token punctuation">,</span> <span class="token string">"إلغاء التسجيل"</span><span class="token punctuation">,</span> <span class="token string">"small danger action"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    button<span class="token punctuation">.</span><span class="token function">addEventListener</span><span class="token punctuation">(</span><span class="token string">"click"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">cancel</span><span class="token punctuation">(</span>item<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    card<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span>button<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">return</span> card<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// ====== 3) إلغاء التسجيل (DELETE) ======</span>
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">cancel</span><span class="token punctuation">(</span><span class="token parameter">item</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">confirm</span><span class="token punctuation">(</span><span class="token string">"إلغاء التسجيل في "</span> <span class="token operator">+</span> item<span class="token punctuation">.</span>course<span class="token punctuation">.</span>name <span class="token operator">+</span> <span class="token string">"؟"</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">const</span> answer <span class="token operator">=</span> <span class="token keyword">await</span> Api<span class="token punctuation">.</span><span class="token function">cancelRegistration</span><span class="token punctuation">(</span>item<span class="token punctuation">.</span>registrationId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token function">showMessage</span><span class="token punctuation">(</span>answer<span class="token punctuation">.</span>ok <span class="token operator">?</span> <span class="token string">"تم إلغاء التسجيل"</span> <span class="token operator">:</span> answer<span class="token punctuation">.</span>result<span class="token punctuation">.</span>message<span class="token punctuation">,</span> answer<span class="token punctuation">.</span>ok <span class="token operator">?</span> <span class="token string">"success"</span> <span class="token operator">:</span> <span class="token string">"error"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">await</span> <span class="token function">loadMyCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">function</span> <span class="token function">showMessage</span><span class="token punctuation">(</span><span class="token parameter">text<span class="token punctuation">,</span> type</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> message <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"message"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    message<span class="token punctuation">.</span>textContent <span class="token operator">=</span> text<span class="token punctuation">;</span>
+    message<span class="token punctuation">.</span>className <span class="token operator">=</span> <span class="token string">"message "</span> <span class="token operator">+</span> type<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// ====== 4) تحميل دوراتي ======</span>
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">loadMyCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> answer <span class="token operator">=</span> <span class="token keyword">await</span> Api<span class="token punctuation">.</span><span class="token function">getMyCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> container <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"courses"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    container<span class="token punctuation">.</span>innerHTML <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>answer<span class="token punctuation">.</span>result<span class="token punctuation">.</span>length <span class="token operator">===</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        container<span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"لم تسجّل في أي دورة بعد."</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> item <span class="token keyword">of</span> answer<span class="token punctuation">.</span>result<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        container<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createCard</span><span class="token punctuation">(</span>item<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// ====== 5) نقطة البداية ======</span>
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">start</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">await</span> Session<span class="token punctuation">.</span><span class="token function">requireRole</span><span class="token punctuation">(</span><span class="token string">"Participant"</span><span class="token punctuation">)</span> <span class="token operator">===</span> <span class="token keyword">null</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">await</span> <span class="token function">loadMyCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token function">start</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">catch</span><span class="token punctuation">(</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">showMessage</span><span class="token punctuation">(</span><span class="token string">"تعذّر الاتصال بالخادم. هل الخادم يعمل؟"</span><span class="token punctuation">,</span> <span class="token string">"error"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div><h2 id="الخطوة-9-المدير-يرى-المشتركين"><a class="anchor" href="#الخطوة-9-المدير-يرى-المشتركين" aria-hidden="true" tabindex="-1">#</a>الخطوة 9: المدير يرى المشتركين</h2><p>في <code>admin.html</code> أضف بين الجدول والنموذج صندوقًا مخفيًا:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/admin.html</span><span class="code-lang">HTML</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-markup"><code>        <span class="token comment">&lt;!-- 2) المشتركون في دورة (يظهر بعد الضغط على «المسجّلون») --></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>section</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>box<span class="token punctuation">"</span></span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>participants-box<span class="token punctuation">"</span></span> <span class="token attr-name">hidden</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>participants-title<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>div</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>table-wrap<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>table</span><span class="token punctuation">></span></span>
+                    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>thead</span><span class="token punctuation">></span></span>
+                        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tr</span><span class="token punctuation">></span></span>
+                            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>th</span><span class="token punctuation">></span></span>المشترك<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>th</span><span class="token punctuation">></span></span>
+                            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>th</span><span class="token punctuation">></span></span>الهاتف<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>th</span><span class="token punctuation">></span></span>
+                            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>th</span><span class="token punctuation">></span></span>تاريخ التسجيل<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>th</span><span class="token punctuation">></span></span>
+                            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>th</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>th</span><span class="token punctuation">></span></span>
+                        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tr</span><span class="token punctuation">></span></span>
+                    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>thead</span><span class="token punctuation">></span></span>
+                    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>tbody</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>participants-table<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>tbody</span><span class="token punctuation">></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>table</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>div</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>section</span><span class="token punctuation">></span></span></code></pre></div><p>في <code>admin.js</code> أضف زر «المسجّلون» لكل سطر في <code>showTable</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/pages/admin.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code>        actions<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createButton</span><span class="token punctuation">(</span><span class="token string">"المسجّلون"</span><span class="token punctuation">,</span> <span class="token string">"small secondary"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">showParticipants</span><span class="token punctuation">(</span>course<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div><p>ودالتين جديدتين قبل <code>loadCourses</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/pages/admin.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code><span class="token comment">// ====== 7) المشتركون في دورة ======</span>
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">showParticipants</span><span class="token punctuation">(</span><span class="token parameter">course</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">const</span> answer <span class="token operator">=</span> <span class="token keyword">await</span> Api<span class="token punctuation">.</span><span class="token function">getParticipants</span><span class="token punctuation">(</span>course<span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"participants-box"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>hidden <span class="token operator">=</span> <span class="token boolean">false</span><span class="token punctuation">;</span>
+    document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"participants-title"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"المسجّلون في "</span> <span class="token operator">+</span> course<span class="token punctuation">.</span>name<span class="token punctuation">;</span>
+
+    <span class="token keyword">const</span> body <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"participants-table"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    body<span class="token punctuation">.</span>innerHTML <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>
+    <span class="token keyword">for</span> <span class="token punctuation">(</span><span class="token keyword">const</span> participant <span class="token keyword">of</span> answer<span class="token punctuation">.</span>result<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">const</span> row <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"tr"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">addCell</span><span class="token punctuation">(</span>row<span class="token punctuation">,</span> participant<span class="token punctuation">.</span>fullName<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">addCell</span><span class="token punctuation">(</span>row<span class="token punctuation">,</span> participant<span class="token punctuation">.</span>phone<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">addCell</span><span class="token punctuation">(</span>row<span class="token punctuation">,</span> participant<span class="token punctuation">.</span>registeredAt<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">const</span> actions <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"td"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        actions<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span><span class="token function">createButton</span><span class="token punctuation">(</span><span class="token string">"إلغاء التسجيل"</span><span class="token punctuation">,</span> <span class="token string">"small danger"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">cancelRegistration</span><span class="token punctuation">(</span>course<span class="token punctuation">,</span> participant<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        row<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span>actions<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        body<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span>row<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>answer<span class="token punctuation">.</span>result<span class="token punctuation">.</span>length <span class="token operator">===</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">const</span> row <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"tr"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token function">addCell</span><span class="token punctuation">(</span>row<span class="token punctuation">,</span> <span class="token string">"لا يوجد مسجّلون بعد"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        body<span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span>row<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">async</span> <span class="token keyword">function</span> <span class="token function">cancelRegistration</span><span class="token punctuation">(</span><span class="token parameter">course<span class="token punctuation">,</span> participant</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span><span class="token function">confirm</span><span class="token punctuation">(</span><span class="token string">"إلغاء تسجيل "</span> <span class="token operator">+</span> participant<span class="token punctuation">.</span>fullName <span class="token operator">+</span> <span class="token string">"؟"</span><span class="token punctuation">)</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+    <span class="token keyword">await</span> Api<span class="token punctuation">.</span><span class="token function">cancelRegistration</span><span class="token punctuation">(</span>participant<span class="token punctuation">.</span>registrationId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">await</span> <span class="token function">showParticipants</span><span class="token punctuation">(</span>course<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">await</span> <span class="token function">loadCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// عدد المسجّلين تغيّر</span>
+<span class="token punctuation">}</span></code></pre></div><h2 id="الخطوة-10-شغل-وجرب"><a class="anchor" href="#الخطوة-10-شغل-وجرب" aria-hidden="true" tabindex="-1">#</a>الخطوة 10: شغّل وجرّب</h2><div class="callout check"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تحقّق</span></div><div class="c-body"><ul>
+<li>ادخل بـ <code>sara</code> ← تصل إلى «دوراتي»: روبوتيكا ورسم وفنون.</li>
+<li>في «الدورات»: كرة قدم فيها زر «سجّلني». الغيتار: الزر معطّل.</li>
+<li>سجّل في كرة قدم ← <code>تم التسجيل بنجاح</code>، ثم «✓ أنت مسجّل».</li>
+<li>في «دوراتي» ألغِ كرة قدم ← تختفي.</li>
+<li>ادخل بـ <code>admin</code> ← اضغط «المسجّلون» بجانب روبوتيكا ← سارة أحمد ومحمد علي.</li>
+</ul>
+</div></div><h2 id="كتاب-المشروع"><a class="anchor" href="#كتاب-المشروع" aria-hidden="true" tabindex="-1">#</a>كتاب المشروع</h2><div class="callout book"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7h7M9 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>كتاب المشروع</span><span class="c-title">فصل «جانب الخادم» وفصل «تحليل النظام»</span></div><div class="c-body"><ol>
+<li>في <strong>الـ Models</strong> أضف <code>Registration</code>، وفي <strong>الـ ViewModels</strong> أضف <code>MyCourseViewModel</code> (ارسم خطًا من <code>MyCourseViewModel</code> إلى <code>CourseViewModel</code>: «يحتوي على») و<code>ParticipantViewModel</code>.</li>
+<li>في <strong>الـ Controllers</strong> ارسم مخطط وراثة: <code>ControllerBase</code> ← <code>AppController</code> ← <code>UsersController</code> و<code>RegistrationsController</code>. الوراثة نقاط إضافية في سُلّم التقييم.</li>
+<li>في <strong>منطق العمل</strong> اكتب قواعد التسجيل الثلاث، وقاعدة الإلغاء: المشترك يلغي تسجيله فقط.</li>
+<li>في <strong>تحليل النظام ← شجرة العمليات</strong> ارسم عملية «تسجيل لدورة»: دخول ← اختيار دورة ← فحص المكان ← فحص التكرار ← حفظ ← رسالة.</li>
+<li>في <strong>جانب العميل</strong> أضف صفحة «دوراتي»، وجدول «أسفل البطاقة حسب المستخدم». هذا مثال واضح على أن الواجهة تُظهر فقط ما هو مسموح.</li>
+</ol>
+</div></div><h2 id="ملخص"><a class="anchor" href="#ملخص" aria-hidden="true" tabindex="-1">#</a>ملخص</h2><ul>
+<li>المتصفح يرسل رقم الدورة فقط. رقم المشترك يأتي من الـ Cookie.</li>
+<li><code>AppController</code> أب لكل الـ Controllers: <code>CurrentUserId</code> و<code>CurrentRole</code>.</li>
+<li>قواعد التسجيل في <code>RegistrationService</code>، والـ Controller يختار الرمز.</li>
+<li>البطاقة تتغيّر حسب المستخدم.</li>
+</ul>
+<h2 id="تحديات"><a class="anchor" href="#تحديات" aria-hidden="true" tabindex="-1">#</a>تحديات</h2><div class="challenges" id="ch-0"><div class="ch-tabs" role="tablist"><button type="button" role="tab" class="ch-tab active" aria-selected="true" data-i="0">1. سارة تلغي تسجيل نور</button><button type="button" role="tab" class="ch-tab" aria-selected="false" data-i="1">2. عدد دوراتي</button><button type="button" role="tab" class="ch-tab" aria-selected="false" data-i="2">3. المدير يسجّل؟</button></div><div class="ch-panel" role="tabpanel"><div class="ch-num">التحدي 1 من 3</div><h4>سارة تلغي تسجيل نور</h4><p>ادخل بـ <code>sara</code>، وافتح <strong>F12 → Console</strong>، واكتب: <code>await Api.cancelRegistration(3)</code>. ماذا يرجع؟ لماذا؟</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next">التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><p><code>{ok: false, status: 404, result: {message: &quot;التسجيل غير موجود&quot;}}</code>. التسجيل رقم 3 لنور، فالشرط <code>ParticipantId = @participantId</code> لا يتطابق، ولا يُحذف شيء.</p>
+</div></div><div class="ch-panel" role="tabpanel" hidden><div class="ch-num">التحدي 2 من 3</div><h4>عدد دوراتي</h4><p>في «دوراتي» اعرض تحت العنوان: «أنت مسجّل في 2 دورات».</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next">التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><p>أضف في <code>my.html</code> تحت <code>&lt;p class=&quot;lead&quot;&gt;</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/my.html</span><span class="code-lang">HTML</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-markup"><code><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>count<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre></div><p>وفي <code>loadMyCourses</code> بعد <code>const answer = ...</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/pages/my.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code>document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"count"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>textContent <span class="token operator">=</span> <span class="token string">"أنت مسجّل في "</span> <span class="token operator">+</span> answer<span class="token punctuation">.</span>result<span class="token punctuation">.</span>length <span class="token operator">+</span> <span class="token string">" دورات"</span><span class="token punctuation">;</span></code></pre></div></div></div><div class="ch-panel" role="tabpanel" hidden><div class="ch-num">التحدي 3 من 3</div><h4>المدير يسجّل؟</h4><p>ادخل بـ <code>admin</code>، وفي الـ Console اكتب: <code>await Api.register(3)</code>. ماذا يحدث؟ لماذا؟</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next" hidden>التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><p>الرمز <strong>403</strong>. <code>[Authorize(Roles = Roles.Participant)]</code> يسمح للمشتركين فقط. المدير دخل، لكن دوره لا يسمح.</p>
+</div></div></div>
+  <nav class="pager" aria-label="التنقل بين الدروس">
+    <a class="pager-card prev" href="lesson-8.html"><span class="p-label">→ السابق: الدرس 8</span><span class="p-title">حساب جديد وإدارة المستخدمين</span></a>
+    <a class="pager-card next" href="lesson-10.html"><span class="p-label">التالي: الدرس 10 ←</span><span class="p-title">صفحة المدرّب وتسجيل الحضور</span></a>
+  </nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><div class="toc-title">في هذه الصفحة</div><ul><li class="d2"><a href="#من-يفعل-ماذا-بالتسجيلات">من يفعل ماذا بالتسجيلات؟</a></li><li class="d2"><a href="#الخطوة-1-model-التسجيل">الخطوة 1: Model التسجيل</a></li><li class="d2"><a href="#الخطوة-2-الأب-appcontroller">الخطوة 2: الأب AppController</a></li><li class="d2"><a href="#الخطوة-3-الـ-viewmodels">الخطوة 3: الـ ViewModels</a></li><li class="d2"><a href="#الخطوة-4-خدمة-التسجيلات">الخطوة 4: خدمة التسجيلات</a></li><li class="d2"><a href="#الخطوة-5-الـ-controller">الخطوة 5: الـ Controller</a></li><li class="d2"><a href="#الخطوة-6-الواجهة-apijs-وsessionjs">الخطوة 6: الواجهة: api.js وsession.js</a></li><li class="d2"><a href="#الخطوة-7-البطاقة-حسب-المستخدم">الخطوة 7: البطاقة حسب المستخدم</a></li><li class="d2"><a href="#الخطوة-8-صفحة-دوراتي">الخطوة 8: صفحة «دوراتي»</a></li><li class="d2"><a href="#الخطوة-9-المدير-يرى-المشتركين">الخطوة 9: المدير يرى المشتركين</a></li><li class="d2"><a href="#الخطوة-10-شغل-وجرب">الخطوة 10: شغّل وجرّب</a></li><li class="d2"><a href="#كتاب-المشروع">كتاب المشروع</a></li><li class="d2"><a href="#ملخص">ملخص</a></li><li class="d2"><a href="#تحديات">تحديات</a></li></ul></nav>
+</div>
+<footer class="foot"><div class="foot-in">
+  <div><b>دليل تطوير الويب</b><p>دليل عملي لتعلّم تطوير الويب بالبناء: ⁦C#⁩ و⁦.NET 8⁩، وقاعدة بيانات SQL Server (LocalDB)، وHTML وCSS وJavaScript.</p></div>
+  <div><b>مصادر رسمية</b><ul>
+    <li><a href="https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements" target="_blank" rel="noopener">متطلبات Visual Studio 2022</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api?view=aspnetcore-8.0" target="_blank" rel="noopener">أول Web API في ASP.NET Core</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/sql/connect/ado-net/microsoft-ado-net-sql-server" target="_blank" rel="noopener">توثيق Microsoft.Data.SqlClient</a></li>
+    <li><a href="https://meyda.education.gov.il/files/CSIT/Eval_Int_Async_DB_02052024.pdf" target="_blank" rel="noopener">مخطط تقييم المشروع (وزارة التربية)</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener">استخدام fetch (MDN)</a></li>
+  </ul></div>
+</div></footer>
+<div class="search-modal" hidden role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search-box">
+    <div class="search-input"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="ابحث: SQL، fetch، interface…" aria-label="نص البحث"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+    <div class="search-foot">↑ ↓ للتنقّل · Enter للفتح</div>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>

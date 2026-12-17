@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الملفات: رفع صور وتنزيل CSV · دليل تطوير الويب</title>
+<meta name="description" content="المدير يرفع صورة لكل دورة، فتظهر في البطاقة. والمدرّب والمدير ينزّلان ملف حضور يُفتح في Excel.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="topnav">
+  <div class="topnav-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>دليل تطوير الويب</span></a>
+    <button class="search-btn" type="button" aria-label="بحث"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-ph">ابحث في الدروس</span><kbd dir="ltr">Ctrl K</kbd></button>
+    <nav class="topnav-links" aria-label="روابط">
+      <a href="index.html">الرئيسية</a>
+      <a href="lesson-1.html" class="on">الدروس</a>
+      <a href="index.html#downloads">التنزيلات</a>
+    </nav>
+    <button class="icon-btn theme-btn" type="button" aria-label="تبديل الوضع الداكن"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="الدروس"><nav>
+  <div class="side-group">ابدأ هنا</div>
+  <ul><li><a href="index.html"><span class="num">•</span>عن الدليل</a></li><li><a href="book.html"><span class="num"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7h7M9 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>كتاب المشروع</a></li></ul>
+  <div class="side-group">الأساسيات</div>
+  <ul><li><a href="lesson-1.html"><span class="num">1</span>تثبيت Visual Studio 2022</a></li><li><a href="lesson-2.html"><span class="num">2</span>الخادم: ⁦C#⁩ وMVVM</a></li><li><a href="lesson-3.html"><span class="num">3</span>قاعدة البيانات</a></li><li><a href="lesson-4.html"><span class="num">4</span>الاتصال بقاعدة البيانات</a></li><li><a href="lesson-5.html"><span class="num">5</span>الواجهة: HTML وCSS وJS</a></li><li><a href="lesson-6.html"><span class="num">6</span>طلبات HTTP وfetch</a></li><li><a href="lesson-7.html"><span class="num">7</span>الدخول والصلاحيات</a></li><li><a href="lesson-8.html"><span class="num">8</span>إدارة المستخدمين</a></li><li><a href="lesson-9.html"><span class="num">9</span>صفحة المشترك</a></li><li><a href="lesson-10.html"><span class="num">10</span>صفحة المدرّب</a></li></ul>
+  <div class="side-group">الإضافات</div>
+  <ul><li><a href="lesson-11.html"><span class="num">11</span>الوراثة في Views</a></li><li><a href="lesson-12.html"><span class="num">12</span>User Control</a></li><li><a href="lesson-13.html"><span class="num">13</span>Validation</a></li><li><a href="lesson-14.html"><span class="num">14</span>SQL Injection</a></li><li><a href="lesson-15.html"><span class="num">15</span>Value Converter</a></li><li><a href="lesson-16.html" class="on" aria-current="page"><span class="num">16</span>الملفات</a></li><li><a href="lesson-17.html"><span class="num">17</span>الخرائط</a></li><li><a href="lesson-18.html"><span class="num">18</span>المؤقّتات</a></li><li><a href="lesson-19.html"><span class="num">19</span>الذكاء الاصطناعي</a></li></ul>
+  <div class="side-group">ملفات</div>
+  <ul><li><a href="index.html#downloads"><span class="num">↓</span>التنزيلات والحل الكامل</a></li></ul>
+</nav></aside><div class="scrim" hidden></div>
+<div class="layout">
+<main id="main" class="content">
+  <div class="crumbs"><a href="index.html">الرئيسية</a><span aria-hidden="true">‹</span><span>الدرس 16 من 19</span></div>
+  <h1>الملفات: رفع صور وتنزيل CSV</h1>
+  <p class="lead">المدير يرفع صورة لكل دورة، فتظهر في البطاقة. والمدرّب والمدير ينزّلان ملف حضور يُفتح في Excel.</p>
+  <div class="callout learn"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>ستتعلم</span></div><div class="c-body"><ul>
+<li>رفع ملف: <code>FormData</code> في المتصفح، و<code>IFormFile</code> في الخادم</li>
+<li>فحص الملف: الحجم والنوع، واسم جديد من عندنا</li>
+<li><code>wwwroot/uploads</code>: ملفات يراها المتصفح مباشرة</li>
+<li>تنزيل ملف: <code>File(...)</code> و<code>download</code></li>
+<li>CSV بالعربية في Excel: <strong>BOM</strong></li>
+<li>وراثة ViewModel: <code>AttendanceSummaryViewModel : ParticipantViewModel</code></li>
+</ul>
+</div></div><figure class="shot"><img src="assets/img/l16-cards.webp" width="1100" height="950" alt="صفحة الدورات وفيها صور للدورات في أعلى البطاقات" loading="lazy"><figcaption>البطاقات مع الصور.</figcaption></figure>
+
+<h2 id="أين-نحفظ-الصورة"><a class="anchor" href="#أين-نحفظ-الصورة" aria-hidden="true" tabindex="-1">#</a>أين نحفظ الصورة؟</h2><div class="table-wrap"><table><thead><tr><th>ماذا؟</th><th>أين؟</th></tr></thead><tbody><tr><td>الصورة نفسها</td><td>ملف في <code>wwwroot/uploads</code></td></tr><tr><td>اسم الملف</td><td>عمود <code>ImageFile</code> في <code>Courses</code></td></tr></tbody></table></div><p>قاعدة البيانات لا تحفظ الصورة، بل <strong>اسمها</strong> فقط. هكذا تبقى القاعدة صغيرة، والمتصفح يأخذ الصورة مباشرة من <code>/uploads/...</code>.</p>
+<h2 id="الخطوة-1-عمود-جديد"><a class="anchor" href="#الخطوة-1-عمود-جديد" aria-hidden="true" tabindex="-1">#</a>الخطوة 1: عمود جديد</h2><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">sql/03-course-image.sql</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token comment">-- الدرس 16: اسم ملف صورة الدورة (الصورة نفسها في مجلد wwwroot/uploads)</span>
+<span class="token keyword">ALTER</span> <span class="token keyword">TABLE</span> Courses <span class="token keyword">ADD</span> ImageFile NVARCHAR<span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">)</span> <span class="token boolean">NULL</span><span class="token punctuation">;</span></code></pre></div><p>نفّذه في <strong>New Query</strong> على <code>MatnasDb</code>. أضف الخاصية إلى <code>Course</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Models/Course.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span><span class="token punctuation">?</span></span> ImageFile <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>   <span class="token comment">// null = بدون صورة</span></code></pre></div><p>وإلى <code>CourseViewModel</code> رابطًا جاهزًا للمتصفح:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">ViewModels/CourseViewModel.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">string</span><span class="token punctuation">?</span></span> ImageUrl <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>   <span class="token comment">// رابط الصورة للمتصفح، أو null</span></code></pre></div><p>وفي <code>FromCourse</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">ViewModels/CourseViewModel.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>            ImageUrl <span class="token operator">=</span> course<span class="token punctuation">.</span>ImageFile <span class="token operator">==</span> <span class="token keyword">null</span> <span class="token punctuation">?</span> <span class="token keyword">null</span> <span class="token punctuation">:</span> <span class="token string">"/uploads/"</span> <span class="token operator">+</span> course<span class="token punctuation">.</span>ImageFile</code></pre></div><p>(لا تنسَ الفاصلة <code>,</code> في نهاية السطر الذي قبله).</p>
+<h2 id="الخطوة-2-القراءة-والحفظ-في-dbcourseservice"><a class="anchor" href="#الخطوة-2-القراءة-والحفظ-في-dbcourseservice" aria-hidden="true" tabindex="-1">#</a>الخطوة 2: القراءة والحفظ في DbCourseService</h2><p>أضف <code>c.ImageFile</code> إلى <code>SelectCourses</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Services/DbCourseService.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>               c<span class="token punctuation">.</span>Day<span class="token punctuation">,</span> c<span class="token punctuation">.</span>StartTime<span class="token punctuation">,</span> c<span class="token punctuation">.</span>Price<span class="token punctuation">,</span> c<span class="token punctuation">.</span>Capacity<span class="token punctuation">,</span> c<span class="token punctuation">.</span>ImageFile<span class="token punctuation">,</span></code></pre></div><p>وفي <code>ReadCourse</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Services/DbCourseService.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>            ImageFile <span class="token operator">=</span> reader<span class="token punctuation">[</span><span class="token string">"ImageFile"</span><span class="token punctuation">]</span> <span class="token operator">==</span> DBNull<span class="token punctuation">.</span>Value <span class="token punctuation">?</span> <span class="token keyword">null</span> <span class="token punctuation">:</span> <span class="token punctuation">(</span><span class="token keyword">string</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"ImageFile"</span><span class="token punctuation">]</span></code></pre></div><p>ودالة جديدة تحفظ اسم الملف:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Services/DbCourseService.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>    <span class="token comment">// نحفظ اسم ملف الصورة فقط (الملف نفسه على القرص)</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span><span class="token keyword">bool</span><span class="token punctuation">></span></span> <span class="token function">SetImageAsync</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> id<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">string</span></span> fileName<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> connection <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlConnection</span><span class="token punctuation">(</span>_connectionString<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">await</span> connection<span class="token punctuation">.</span><span class="token function">OpenAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> command <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlCommand</span><span class="token punctuation">(</span><span class="token string">"UPDATE Courses SET ImageFile = @file WHERE Id = @id"</span><span class="token punctuation">,</span> connection<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        command<span class="token punctuation">.</span>Parameters<span class="token punctuation">.</span><span class="token function">AddWithValue</span><span class="token punctuation">(</span><span class="token string">"@file"</span><span class="token punctuation">,</span> fileName<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        command<span class="token punctuation">.</span>Parameters<span class="token punctuation">.</span><span class="token function">AddWithValue</span><span class="token punctuation">(</span><span class="token string">"@id"</span><span class="token punctuation">,</span> id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token keyword">await</span> command<span class="token punctuation">.</span><span class="token function">ExecuteNonQueryAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span></code></pre></div><p>وأضفها إلى <code>ICourseService</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Services/ICourseService.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>    <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span><span class="token keyword">bool</span><span class="token punctuation">></span></span> <span class="token function">SetImageAsync</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> id<span class="token punctuation">,</span> <span class="token class-name"><span class="token keyword">string</span></span> fileName<span class="token punctuation">)</span><span class="token punctuation">;</span>        <span class="token comment">// اسم ملف صورة الدورة</span></code></pre></div><h2 id="الخطوة-3-رفع-الصورة-في-الـ-controller"><a class="anchor" href="#الخطوة-3-رفع-الصورة-في-الـ-controller" aria-hidden="true" tabindex="-1">#</a>الخطوة 3: رفع الصورة في الـ Controller</h2><p><code>CoursesController</code> يحتاج مكان مجلد <code>wwwroot</code>. نطلبه في الـ constructor:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Controllers/CoursesController.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>    <span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name">ICourseService</span> _service<span class="token punctuation">;</span>
+    <span class="token keyword">private</span> <span class="token keyword">readonly</span> <span class="token class-name">IWebHostEnvironment</span> _environment<span class="token punctuation">;</span>   <span class="token comment">// نعرف منه مكان مجلد wwwroot</span>
+
+    <span class="token keyword">private</span> <span class="token keyword">const</span> <span class="token class-name"><span class="token keyword">long</span></span> MaxImageSize <span class="token operator">=</span> <span class="token number">2</span> <span class="token operator">*</span> <span class="token number">1024</span> <span class="token operator">*</span> <span class="token number">1024</span><span class="token punctuation">;</span>   <span class="token comment">// 2MB</span>
+    <span class="token keyword">private</span> <span class="token keyword">static</span> <span class="token keyword">readonly</span> <span class="token class-name"><span class="token keyword">string</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> AllowedExtensions <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token string">".jpg"</span><span class="token punctuation">,</span> <span class="token string">".jpeg"</span><span class="token punctuation">,</span> <span class="token string">".png"</span><span class="token punctuation">,</span> <span class="token string">".webp"</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+
+    <span class="token keyword">public</span> <span class="token function">CoursesController</span><span class="token punctuation">(</span><span class="token class-name">ICourseService</span> service<span class="token punctuation">,</span> <span class="token class-name">IWebHostEnvironment</span> environment<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        _service <span class="token operator">=</span> service<span class="token punctuation">;</span>
+        _environment <span class="token operator">=</span> environment<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span></code></pre></div><p>والدالة الجديدة:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Controllers/CoursesController.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>    <span class="token comment">// POST api/courses/2/image — رفع صورة (multipart/form-data)، للمدير فقط</span>
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">HttpPost</span><span class="token attribute-arguments"><span class="token punctuation">(</span><span class="token string">"{id}/image"</span><span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Authorize</span><span class="token attribute-arguments"><span class="token punctuation">(</span>Roles <span class="token operator">=</span> Roles<span class="token punctuation">.</span>Admin<span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span>IActionResult<span class="token punctuation">></span></span> <span class="token function">UploadImage</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> id<span class="token punctuation">,</span> <span class="token class-name">IFormFile</span> image<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token comment">// 1) فحص الملف: الحجم والنوع</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>image<span class="token punctuation">.</span>Length <span class="token operator">==</span> <span class="token number">0</span> <span class="token operator">||</span> image<span class="token punctuation">.</span>Length <span class="token operator">></span> MaxImageSize<span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token function">BadRequest</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token punctuation">{</span> message <span class="token operator">=</span> <span class="token string">"حجم الصورة يجب أن يكون حتى 2MB"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token class-name"><span class="token keyword">string</span></span> extension <span class="token operator">=</span> Path<span class="token punctuation">.</span><span class="token function">GetExtension</span><span class="token punctuation">(</span>image<span class="token punctuation">.</span>FileName<span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">ToLowerInvariant</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>AllowedExtensions<span class="token punctuation">.</span><span class="token function">Contains</span><span class="token punctuation">(</span>extension<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token function">BadRequest</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token punctuation">{</span> message <span class="token operator">=</span> <span class="token string">"مسموح فقط: jpg, jpeg, png, webp"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token keyword">await</span> _service<span class="token punctuation">.</span><span class="token function">GetByIdAsync</span><span class="token punctuation">(</span>id<span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token function">NotFound</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token punctuation">{</span> message <span class="token operator">=</span> <span class="token string">"الدورة غير موجودة"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment">// 2) اسم جديد من عندنا (لا نثق باسم الملف القادم من المستخدم)</span>
+        <span class="token class-name"><span class="token keyword">string</span></span> fileName <span class="token operator">=</span> <span class="token string">"course-"</span> <span class="token operator">+</span> id <span class="token operator">+</span> <span class="token string">"-"</span> <span class="token operator">+</span> Guid<span class="token punctuation">.</span><span class="token function">NewGuid</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token string">"N"</span><span class="token punctuation">)</span> <span class="token operator">+</span> extension<span class="token punctuation">;</span>
+        <span class="token class-name"><span class="token keyword">string</span></span> folder <span class="token operator">=</span> Path<span class="token punctuation">.</span><span class="token function">Combine</span><span class="token punctuation">(</span>_environment<span class="token punctuation">.</span>WebRootPath<span class="token punctuation">,</span> <span class="token string">"uploads"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        Directory<span class="token punctuation">.</span><span class="token function">CreateDirectory</span><span class="token punctuation">(</span>folder<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// ينشئ المجلد إذا لم يكن موجودًا</span>
+
+        <span class="token comment">// 3) حفظ الملف على القرص</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token punctuation">(</span><span class="token class-name">FileStream</span> stream <span class="token operator">=</span> System<span class="token punctuation">.</span>IO<span class="token punctuation">.</span>File<span class="token punctuation">.</span><span class="token function">Create</span><span class="token punctuation">(</span>Path<span class="token punctuation">.</span><span class="token function">Combine</span><span class="token punctuation">(</span>folder<span class="token punctuation">,</span> fileName<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">await</span> image<span class="token punctuation">.</span><span class="token function">CopyToAsync</span><span class="token punctuation">(</span>stream<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment">// 4) حفظ اسم الملف في قاعدة البيانات</span>
+        <span class="token keyword">await</span> _service<span class="token punctuation">.</span><span class="token function">SetImageAsync</span><span class="token punctuation">(</span>id<span class="token punctuation">,</span> fileName<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token function">Ok</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token punctuation">{</span> imageUrl <span class="token operator">=</span> <span class="token string">"/uploads/"</span> <span class="token operator">+</span> fileName<span class="token punctuation">,</span> message <span class="token operator">=</span> <span class="token string">"تم رفع الصورة"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>الخطوة</th><th>لماذا؟</th></tr></thead><tbody><tr><td>حتى 2MB</td><td>ملفات كبيرة تملأ القرص</td></tr><tr><td>امتداد من قائمة</td><td>لا نريد <code>.exe</code> أو <code>.html</code> في موقعنا</td></tr><tr><td>اسم جديد مع <code>Guid</code></td><td>اسم المستخدم قد يكون <code>../../Program.cs</code>، أو نفس اسم ملف آخر</td></tr><tr><td><code>Directory.CreateDirectory</code></td><td>ينشئ <code>uploads</code> إذا لم يكن موجودًا</td></tr></tbody></table></div><div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">لا تثق باسم الملف</span></div><div class="c-body"><p>اسم الملف يأتي من جهاز المستخدم. <strong>لا تحفظ</strong> الملف به أبدًا. نأخذ منه الامتداد فقط، بعد فحصه.</p>
+</div></div><div class="callout note"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ملاحظة</span><span class="c-title">الامتداد ليس فحصًا كاملًا</span></div><div class="c-body"><p>من يغيّر اسم ملف إلى <code>.png</code> يتجاوز هذا الفحص. فحص أقوى يقرأ أول بايتات الملف. لمشروعنا يكفي الامتداد والحجم.</p>
+</div></div><h2 id="الخطوة-4-المتصفح-يرسل-ملفا"><a class="anchor" href="#الخطوة-4-المتصفح-يرسل-ملفا" aria-hidden="true" tabindex="-1">#</a>الخطوة 4: المتصفح يرسل ملفًا</h2><p>JSON لا يحمل ملفات. نستعمل <code>FormData</code>. في <code>api.js</code> غيّر أول <code>request</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/api.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code>    <span class="token keyword">static</span> <span class="token keyword">async</span> <span class="token function">request</span><span class="token punctuation">(</span><span class="token parameter">method<span class="token punctuation">,</span> url<span class="token punctuation">,</span> data</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">const</span> options <span class="token operator">=</span> <span class="token punctuation">{</span> <span class="token literal-property property">method</span><span class="token operator">:</span> method<span class="token punctuation">,</span> <span class="token literal-property property">headers</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token punctuation">}</span> <span class="token punctuation">}</span><span class="token punctuation">;</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>data <span class="token keyword">instanceof</span> <span class="token class-name">FormData</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            options<span class="token punctuation">.</span>body <span class="token operator">=</span> data<span class="token punctuation">;</span>   <span class="token comment">// ملف: المتصفح يضع Content-Type بنفسه (multipart/form-data)</span>
+        <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token keyword">if</span> <span class="token punctuation">(</span>data <span class="token operator">!==</span> <span class="token keyword">undefined</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            options<span class="token punctuation">.</span>headers<span class="token punctuation">[</span><span class="token string">"Content-Type"</span><span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token string">"application/json"</span><span class="token punctuation">;</span>
+            options<span class="token punctuation">.</span>body <span class="token operator">=</span> <span class="token constant">JSON</span><span class="token punctuation">.</span><span class="token function">stringify</span><span class="token punctuation">(</span>data<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// كائن JS ← نص JSON</span>
+        <span class="token punctuation">}</span></code></pre></div><p>وأضف:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/api.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code>    <span class="token comment">// رفع صورة: FormData بدل JSON</span>
+    <span class="token keyword">static</span> <span class="token function">uploadImage</span><span class="token punctuation">(</span><span class="token parameter">courseId<span class="token punctuation">,</span> file</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">const</span> form <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token class-name">FormData</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        form<span class="token punctuation">.</span><span class="token function">append</span><span class="token punctuation">(</span><span class="token string">"image"</span><span class="token punctuation">,</span> file<span class="token punctuation">)</span><span class="token punctuation">;</span>   <span class="token comment">// الاسم image = اسم الـ Parameter في الخادم</span>
+        <span class="token keyword">return</span> Api<span class="token punctuation">.</span><span class="token function">request</span><span class="token punctuation">(</span><span class="token string">"POST"</span><span class="token punctuation">,</span> <span class="token string">"/api/courses/"</span> <span class="token operator">+</span> courseId <span class="token operator">+</span> <span class="token string">"/image"</span><span class="token punctuation">,</span> form<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// رابط ملف CSV (نفتحه برابط عادي، لا بـ fetch)</span>
+    <span class="token keyword">static</span> <span class="token function">exportUrl</span><span class="token punctuation">(</span><span class="token parameter">courseId</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token string">"/api/attendance/export?courseId="</span> <span class="token operator">+</span> courseId<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span></code></pre></div><div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">Content-Type مع FormData</span></div><div class="c-body"><p><strong>لا تكتب</strong> <code>Content-Type</code> بنفسك مع <code>FormData</code>. المتصفح يضعه مع <code>boundary</code> (الفاصل بين الأجزاء). لو كتبته بيدك، لا يفهم الخادم الطلب.</p>
+</div></div><p>نموذج الرفع ابن آخر لـ <code>FormView</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/views/ImageFormView.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code><span class="token comment">// نموذج رفع صورة لدورة (للمدير)</span>
+<span class="token keyword">class</span> <span class="token class-name">ImageFormView</span> <span class="token keyword">extends</span> <span class="token class-name">FormView</span> <span class="token punctuation">{</span>
+    <span class="token function">constructor</span><span class="token punctuation">(</span><span class="token parameter">formId<span class="token punctuation">,</span> onUploaded</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">super</span><span class="token punctuation">(</span>formId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span>onUploaded <span class="token operator">=</span> onUploaded<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">read</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token punctuation">{</span>
+            <span class="token literal-property property">courseId</span><span class="token operator">:</span> <span class="token function">Number</span><span class="token punctuation">(</span><span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">value</span><span class="token punctuation">(</span><span class="token string">"imageCourseId"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            <span class="token literal-property property">file</span><span class="token operator">:</span> <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">field</span><span class="token punctuation">(</span><span class="token string">"imageFile"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>files<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span>   <span class="token comment">// أول ملف تم اختياره (أو undefined)</span>
+        <span class="token punctuation">}</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// نفحص في المتصفح أولًا، والخادم يفحص مرة ثانية</span>
+    <span class="token function">validate</span><span class="token punctuation">(</span><span class="token parameter">data</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token operator">!</span>data<span class="token punctuation">.</span>file<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token string">"اختر صورة أولًا"</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>data<span class="token punctuation">.</span>file<span class="token punctuation">.</span>size <span class="token operator">></span> <span class="token number">2</span> <span class="token operator">*</span> <span class="token number">1024</span> <span class="token operator">*</span> <span class="token number">1024</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token string">"حجم الصورة يجب أن يكون حتى 2MB"</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> <span class="token string">""</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">send</span><span class="token punctuation">(</span><span class="token parameter">data</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> Api<span class="token punctuation">.</span><span class="token function">uploadImage</span><span class="token punctuation">(</span>data<span class="token punctuation">.</span>courseId<span class="token punctuation">,</span> data<span class="token punctuation">.</span>file<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token function">onSuccess</span><span class="token punctuation">(</span><span class="token parameter">answer</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">showMessage</span><span class="token punctuation">(</span>answer<span class="token punctuation">.</span>result<span class="token punctuation">.</span>message<span class="token punctuation">,</span> <span class="token string">"success"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">field</span><span class="token punctuation">(</span><span class="token string">"imageFile"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>value <span class="token operator">=</span> <span class="token string">""</span><span class="token punctuation">;</span>   <span class="token comment">// نفرّغ الملف فقط (لا نغيّر الدورة المختارة)</span>
+        <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">onUploaded</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre></div><p>في <code>admin.html</code> أضف صندوقًا بعد نموذج الدورة:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/admin.html</span><span class="code-lang">HTML</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-markup"><code>        <span class="token comment">&lt;!-- 4) صورة لدورة --></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>section</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>box<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>h2</span><span class="token punctuation">></span></span>صورة لدورة<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>h2</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>form</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>image-form<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>imageCourseId<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>الدورة<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>select</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>imageCourseId<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>select</span><span class="token punctuation">></span></span>
+
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>label</span> <span class="token attr-name">for</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>imageFile<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>الصورة (jpg, png, webp حتى 2MB)<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>label</span><span class="token punctuation">></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>input</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>imageFile<span class="token punctuation">"</span></span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>file<span class="token punctuation">"</span></span> <span class="token attr-name">accept</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>.jpg,.jpeg,.png,.webp<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>button</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>submit<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>رفع الصورة<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>button</span><span class="token punctuation">></span></span>
+                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span> <span class="token attr-name">class</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>message<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span>
+            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>form</span><span class="token punctuation">></span></span>
+        <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>section</span><span class="token punctuation">></span></span></code></pre></div><p>وأضف <code>ImageFormView.js</code> قبل <code>admin.js</code>. وفي <code>admin.js</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/pages/admin.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code><span class="token comment">// نموذج رفع الصورة: كل منطقه في ImageFormView</span>
+<span class="token keyword">new</span> <span class="token class-name">ImageFormView</span><span class="token punctuation">(</span><span class="token string">"image-form"</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">loadCourses</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div><p>وفي آخر <code>loadCourses</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/pages/admin.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code>    <span class="token comment">// قائمة الدورات في نموذج الصورة (نحفظ الاختيار الحالي)</span>
+    <span class="token keyword">const</span> select <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"imageCourseId"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">const</span> selected <span class="token operator">=</span> select<span class="token punctuation">.</span>value<span class="token punctuation">;</span>
+    <span class="token function">fillSelect</span><span class="token punctuation">(</span><span class="token string">"imageCourseId"</span><span class="token punctuation">,</span> answer<span class="token punctuation">.</span>result<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>selected <span class="token operator">!==</span> <span class="token string">""</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        select<span class="token punctuation">.</span>value <span class="token operator">=</span> selected<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span></code></pre></div><h2 id="الخطوة-5-الصورة-في-البطاقة"><a class="anchor" href="#الخطوة-5-الصورة-في-البطاقة" aria-hidden="true" tabindex="-1">#</a>الخطوة 5: الصورة في البطاقة</h2><p>في <code>CourseCard.render</code> قبل العنوان:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/controls/CourseCard.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code>        <span class="token comment">// إذا كانت للدورة صورة، نضعها في أعلى البطاقة</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>course<span class="token punctuation">.</span>imageUrl<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token keyword">const</span> image <span class="token operator">=</span> document<span class="token punctuation">.</span><span class="token function">createElement</span><span class="token punctuation">(</span><span class="token string">"img"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+            image<span class="token punctuation">.</span>src <span class="token operator">=</span> course<span class="token punctuation">.</span>imageUrl<span class="token punctuation">;</span>
+            image<span class="token punctuation">.</span>alt <span class="token operator">=</span> course<span class="token punctuation">.</span>name<span class="token punctuation">;</span>
+            <span class="token keyword">this</span><span class="token punctuation">.</span><span class="token function">appendChild</span><span class="token punctuation">(</span>image<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span></code></pre></div><p>وفي <code>style.css</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/css/style.css</span><span class="code-lang">CSS</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-css"><code><span class="token selector">.card img</span> <span class="token punctuation">{</span>
+    <span class="token property">width</span><span class="token punctuation">:</span> 100%<span class="token punctuation">;</span>
+    <span class="token property">height</span><span class="token punctuation">:</span> 140px<span class="token punctuation">;</span>
+    <span class="token property">object-fit</span><span class="token punctuation">:</span> cover<span class="token punctuation">;</span>   <span class="token comment">/* تملأ المكان بدون تشويه */</span>
+    <span class="token property">border-radius</span><span class="token punctuation">:</span> 8px<span class="token punctuation">;</span>
+    <span class="token property">margin-bottom</span><span class="token punctuation">:</span> 8px<span class="token punctuation">;</span>
+<span class="token punctuation">}</span></code></pre></div><p>البطاقة تتغيّر في مكان واحد، فتظهر الصورة في «الدورات» و«دوراتي» معًا. هذه فائدة الـ User Control من الدرس 12.</p>
+<h2 id="الخطوة-6-ملف-الحضور-csv"><a class="anchor" href="#الخطوة-6-ملف-الحضور-csv" aria-hidden="true" tabindex="-1">#</a>الخطوة 6: ملف الحضور CSV</h2><p><strong>CSV</strong> = جدول كنص: كل سطر = صف، والفاصلة <code>,</code> بين الأعمدة. Excel يفتحه مباشرة.</p>
+<p>نحتاج ViewModel فيه كل ما في <code>ParticipantViewModel</code>، وأيضًا الحضور. بدل أن نكرّر، <strong>نرث</strong>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">ViewModels/AttendanceSummaryViewModel.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code><span class="token keyword">namespace</span> <span class="token namespace">MatnasApi<span class="token punctuation">.</span>ViewModels</span><span class="token punctuation">;</span>
+
+<span class="token comment">// ابن ParticipantViewModel: كل ما في الأب + ملخّص الحضور (لملف CSV)</span>
+<span class="token keyword">public</span> <span class="token keyword">class</span> <span class="token class-name">AttendanceSummaryViewModel</span> <span class="token punctuation">:</span> <span class="token type-list"><span class="token class-name">ParticipantViewModel</span></span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> PresentCount <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword">public</span> <span class="token return-type class-name"><span class="token keyword">int</span></span> AbsentCount <span class="token punctuation">{</span> <span class="token keyword">get</span><span class="token punctuation">;</span> <span class="token keyword">set</span><span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre></div><p>في <code>AttendanceService</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Services/AttendanceService.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>    <span class="token comment">// ملخّص الحضور لكل مشترك في الدورة</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span>List<span class="token punctuation">&lt;</span>AttendanceSummaryViewModel<span class="token punctuation">></span><span class="token punctuation">></span></span> <span class="token function">GetSummaryAsync</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> courseId<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> connection <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlConnection</span><span class="token punctuation">(</span>_connectionString<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">await</span> connection<span class="token punctuation">.</span><span class="token function">OpenAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name"><span class="token keyword">var</span></span> command <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">SqlCommand</span><span class="token punctuation">(</span><span class="token string">@"
+            SELECT r.Id, u.FullName, u.Phone, r.RegisteredAt,
+                   (SELECT COUNT(*) FROM Attendance a WHERE a.RegistrationId = r.Id AND a.IsPresent = 1) AS PresentCount,
+                   (SELECT COUNT(*) FROM Attendance a WHERE a.RegistrationId = r.Id AND a.IsPresent = 0) AS AbsentCount
+            FROM Registrations r
+            JOIN Users u ON u.Id = r.ParticipantId
+            WHERE r.CourseId = @courseId
+            ORDER BY u.FullName"</span><span class="token punctuation">,</span> connection<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        command<span class="token punctuation">.</span>Parameters<span class="token punctuation">.</span><span class="token function">AddWithValue</span><span class="token punctuation">(</span><span class="token string">"@courseId"</span><span class="token punctuation">,</span> courseId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token class-name"><span class="token keyword">var</span></span> result <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">List<span class="token punctuation">&lt;</span>AttendanceSummaryViewModel<span class="token punctuation">></span></span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">await</span> <span class="token keyword">using</span> <span class="token class-name">SqlDataReader</span> reader <span class="token operator">=</span> <span class="token keyword">await</span> command<span class="token punctuation">.</span><span class="token function">ExecuteReaderAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">while</span> <span class="token punctuation">(</span><span class="token keyword">await</span> reader<span class="token punctuation">.</span><span class="token function">ReadAsync</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            result<span class="token punctuation">.</span><span class="token function">Add</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token constructor-invocation class-name">AttendanceSummaryViewModel</span>
+            <span class="token punctuation">{</span>
+                RegistrationId <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"Id"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                FullName <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">string</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"FullName"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                Phone <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">string</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"Phone"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                RegisteredAt <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>DateTime<span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"RegisteredAt"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token string">"yyyy-MM-dd"</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+                PresentCount <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"PresentCount"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+                AbsentCount <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token keyword">int</span><span class="token punctuation">)</span>reader<span class="token punctuation">[</span><span class="token string">"AbsentCount"</span><span class="token punctuation">]</span>
+            <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+        <span class="token keyword">return</span> result<span class="token punctuation">;</span>
+    <span class="token punctuation">}</span></code></pre></div><p>في <code>AttendanceController</code> انقل <code>[Authorize(Roles = Roles.Coach)]</code> من فوق الـ class إلى فوق <code>Get</code> وفوق <code>Save</code>، لأن التنزيل للمدير أيضًا. أضف <code>using System.Text;</code> والدالة:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Controllers/AttendanceController.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code>    <span class="token comment">// GET api/attendance/export?courseId=1 — ملف CSV (المدرّب لدوراته، والمدير لكل الدورات)</span>
+    <span class="token punctuation">[</span><span class="token function">HttpGet</span><span class="token punctuation">(</span><span class="token string">"export"</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+    <span class="token punctuation">[</span><span class="token attribute"><span class="token class-name">Authorize</span><span class="token attribute-arguments"><span class="token punctuation">(</span>Roles <span class="token operator">=</span> Roles<span class="token punctuation">.</span>Coach <span class="token operator">+</span> <span class="token string">","</span> <span class="token operator">+</span> Roles<span class="token punctuation">.</span>Admin<span class="token punctuation">)</span></span></span><span class="token punctuation">]</span>
+    <span class="token keyword">public</span> <span class="token keyword">async</span> <span class="token return-type class-name">Task<span class="token punctuation">&lt;</span>IActionResult<span class="token punctuation">></span></span> <span class="token function">Export</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">int</span></span> courseId<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">if</span> <span class="token punctuation">(</span>CurrentRole <span class="token operator">==</span> Roles<span class="token punctuation">.</span>Coach <span class="token operator">&amp;&amp;</span> <span class="token operator">!</span><span class="token keyword">await</span> _service<span class="token punctuation">.</span><span class="token function">IsCoachOfAsync</span><span class="token punctuation">(</span>courseId<span class="token punctuation">,</span> CurrentUserId<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token keyword">return</span> <span class="token function">Forbid</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token class-name">List<span class="token punctuation">&lt;</span>AttendanceSummaryViewModel<span class="token punctuation">></span></span> rows <span class="token operator">=</span> <span class="token keyword">await</span> _service<span class="token punctuation">.</span><span class="token function">GetSummaryAsync</span><span class="token punctuation">(</span>courseId<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+        <span class="token class-name"><span class="token keyword">var</span></span> csv <span class="token operator">=</span> <span class="token keyword">new</span> <span class="token constructor-invocation class-name">StringBuilder</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        csv<span class="token punctuation">.</span><span class="token function">AppendLine</span><span class="token punctuation">(</span><span class="token string">"الاسم,الهاتف,تاريخ التسجيل,حضر,غاب"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">foreach</span> <span class="token punctuation">(</span><span class="token class-name">AttendanceSummaryViewModel</span> row <span class="token keyword">in</span> rows<span class="token punctuation">)</span>
+        <span class="token punctuation">{</span>
+            <span class="token comment">// 050-123-4567 بدل 0501234567: حتى لا يحذف Excel الصفر الأول</span>
+            <span class="token class-name"><span class="token keyword">string</span></span> phone <span class="token operator">=</span> row<span class="token punctuation">.</span>Phone<span class="token punctuation">.</span>Length <span class="token operator">==</span> <span class="token number">10</span> <span class="token punctuation">?</span> row<span class="token punctuation">.</span>Phone<span class="token punctuation">.</span><span class="token function">Insert</span><span class="token punctuation">(</span><span class="token number">6</span><span class="token punctuation">,</span> <span class="token string">"-"</span><span class="token punctuation">)</span><span class="token punctuation">.</span><span class="token function">Insert</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token string">"-"</span><span class="token punctuation">)</span> <span class="token punctuation">:</span> row<span class="token punctuation">.</span>Phone<span class="token punctuation">;</span>
+            csv<span class="token punctuation">.</span><span class="token function">AppendLine</span><span class="token punctuation">(</span><span class="token function">CsvCell</span><span class="token punctuation">(</span>row<span class="token punctuation">.</span>FullName<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token string">","</span> <span class="token operator">+</span> <span class="token function">CsvCell</span><span class="token punctuation">(</span>phone<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token string">","</span> <span class="token operator">+</span>
+                           row<span class="token punctuation">.</span>RegisteredAt <span class="token operator">+</span> <span class="token string">","</span> <span class="token operator">+</span> row<span class="token punctuation">.</span>PresentCount <span class="token operator">+</span> <span class="token string">","</span> <span class="token operator">+</span> row<span class="token punctuation">.</span>AbsentCount<span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token punctuation">}</span>
+
+        <span class="token comment">// UTF-8 مع BOM: حتى يعرض Excel الحروف العربية بشكل صحيح</span>
+        <span class="token class-name"><span class="token keyword">byte</span><span class="token punctuation">[</span><span class="token punctuation">]</span></span> bytes <span class="token operator">=</span> Encoding<span class="token punctuation">.</span>UTF8<span class="token punctuation">.</span><span class="token function">GetPreamble</span><span class="token punctuation">(</span><span class="token punctuation">)</span>
+                               <span class="token punctuation">.</span><span class="token function">Concat</span><span class="token punctuation">(</span>Encoding<span class="token punctuation">.</span>UTF8<span class="token punctuation">.</span><span class="token function">GetBytes</span><span class="token punctuation">(</span>csv<span class="token punctuation">.</span><span class="token function">ToString</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+                               <span class="token punctuation">.</span><span class="token function">ToArray</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+        <span class="token keyword">return</span> <span class="token function">File</span><span class="token punctuation">(</span>bytes<span class="token punctuation">,</span> <span class="token string">"text/csv; charset=utf-8"</span><span class="token punctuation">,</span> <span class="token string">"attendance-course-"</span> <span class="token operator">+</span> courseId <span class="token operator">+</span> <span class="token string">".csv"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+
+    <span class="token comment">// نضع النص بين علامتي " حتى لا تكسر الفاصلة داخل الاسم الملف</span>
+    <span class="token keyword">private</span> <span class="token keyword">static</span> <span class="token return-type class-name"><span class="token keyword">string</span></span> <span class="token function">CsvCell</span><span class="token punctuation">(</span><span class="token class-name"><span class="token keyword">string</span></span> text<span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        <span class="token keyword">return</span> <span class="token string">"\""</span> <span class="token operator">+</span> text<span class="token punctuation">.</span><span class="token function">Replace</span><span class="token punctuation">(</span><span class="token string">"\""</span><span class="token punctuation">,</span> <span class="token string">"\"\""</span><span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token string">"\""</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>الجزء</th><th>لماذا؟</th></tr></thead><tbody><tr><td><code>CsvCell</code></td><td>اسم فيه <code>,</code> يكسر الأعمدة. بين <code>&quot;</code> يبقى خلية واحدة</td></tr><tr><td><code>050-123-4567</code></td><td>Excel يرى <code>0501234567</code> رقمًا، فيحذف الصفر</td></tr><tr><td><code>GetPreamble()</code> = BOM</td><td>بدونه، Excel يعرض العربية كرموز غريبة</td></tr><tr><td><code>File(bytes, type, name)</code></td><td>المتصفح ينزّل ملفًا بهذا الاسم</td></tr></tbody></table></div><h2 id="الخطوة-7-رابط-التنزيل"><a class="anchor" href="#الخطوة-7-رابط-التنزيل" aria-hidden="true" tabindex="-1">#</a>الخطوة 7: رابط التنزيل</h2><p>في <code>api.js</code> الدالة <code>exportUrl</code> ترجع <strong>رابطًا</strong>، ولا ترسل طلبًا. ملف للتنزيل لا نأخذه بـ <code>fetch</code>، بل برابط عادي مع <code>download</code>. الـ Cookie تُرسل مع الرابط تلقائيًا.</p>
+<p>في <code>admin.html</code> داخل <code>participants-box</code> تحت العنوان:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/admin.html</span><span class="code-lang">HTML</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-markup"><code>            <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>p</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>export-link<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#<span class="token punctuation">"</span></span> <span class="token attr-name">download</span><span class="token punctuation">></span></span>تنزيل ملف الحضور (CSV)<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>p</span><span class="token punctuation">></span></span></code></pre></div><p>وفي <code>showParticipants</code> في <code>admin.js</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/pages/admin.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code>    document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"export-link"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>href <span class="token operator">=</span> Api<span class="token punctuation">.</span><span class="token function">exportUrl</span><span class="token punctuation">(</span>course<span class="token punctuation">.</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div><p>وللمدرّب: في <code>coach.html</code> بجانب زر الحفظ:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/coach.html</span><span class="code-lang">HTML</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-markup"><code>                <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>a</span> <span class="token attr-name">id</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>export-link<span class="token punctuation">"</span></span> <span class="token attr-name">href</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>#<span class="token punctuation">"</span></span> <span class="token attr-name">download</span><span class="token punctuation">></span></span>تنزيل ملف الحضور (CSV)<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>a</span><span class="token punctuation">></span></span></code></pre></div><p>وفي <code>loadList</code> في <code>coach.js</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">wwwroot/js/pages/coach.js</span><span class="code-lang">JavaScript</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-javascript"><code>    document<span class="token punctuation">.</span><span class="token function">getElementById</span><span class="token punctuation">(</span><span class="token string">"export-link"</span><span class="token punctuation">)</span><span class="token punctuation">.</span>href <span class="token operator">=</span> Api<span class="token punctuation">.</span><span class="token function">exportUrl</span><span class="token punctuation">(</span>courseId<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div><h2 id="الخطوة-8-جرب"><a class="anchor" href="#الخطوة-8-جرب" aria-hidden="true" tabindex="-1">#</a>الخطوة 8: جرّب</h2><div class="callout check"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تحقّق</span></div><div class="c-body"><ul>
+<li><code>admin</code> ← «صورة لدورة» ← روبوتيكا + صورة PNG ← <code>تم رفع الصورة</code>. الصورة في البطاقة.</li>
+<li>ملف <code>.txt</code> ← <code>مسموح فقط: jpg, jpeg, png, webp</code>.</li>
+<li>في Visual Studio: المجلد <code>wwwroot/uploads</code> فيه ملف مثل <code>course-1-8732....png</code>.</li>
+<li>«المسجّلون» بجانب روبوتيكا ← «تنزيل ملف الحضور» ← افتحه في Excel: الأسماء بالعربية، والهاتف مع الصفر.</li>
+<li><code>salma</code> تفتح <code>/api/attendance/export?courseId=1</code> ← <strong>403</strong>.</li>
+</ul>
+</div></div><h2 id="كتاب-المشروع"><a class="anchor" href="#كتاب-المشروع" aria-hidden="true" tabindex="-1">#</a>كتاب المشروع</h2><div class="callout book"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7h7M9 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>كتاب المشروع</span><span class="c-title">فصل «جانب الخادم» وفصل «جانب العميل»</span></div><div class="c-body"><ol>
+<li><strong>الملفات</strong> موضوع متقدّم. اكتب قسمًا: أين تُحفظ الصورة؟ أين يُحفظ اسمها؟ وكيف نحمي الموقع (الحجم، الامتداد، الاسم الجديد).</li>
+<li>حدّث <strong>ERD</strong> و<strong>جدول Courses</strong>: العمود <code>ImageFile</code>، مع شرح: «اسم الملف فقط».</li>
+<li>في <strong>UML الـ ViewModels</strong> ارسم <code>AttendanceSummaryViewModel</code> يرث من <code>ParticipantViewModel</code>. وراثة = نقاط إضافية.</li>
+<li>في <strong>جدول الخدمات</strong>: <code>POST api/courses/{id}/image</code> (مدير)، <code>GET api/attendance/export</code> (مدرّب، مدير).</li>
+<li>في <strong>دليل المستخدم ← المدير</strong>: كيف ترفع صورة. وفي <strong>المدرّب</strong>: كيف ينزّل ملف الحضور، مع صورة من Excel.</li>
+</ol>
+</div></div><h2 id="ملخص"><a class="anchor" href="#ملخص" aria-hidden="true" tabindex="-1">#</a>ملخص</h2><ul>
+<li>الصورة على القرص، واسمها في القاعدة.</li>
+<li><code>FormData</code> + <code>IFormFile</code>، و<code>Content-Type</code> يضعه المتصفح.</li>
+<li>افحص الحجم والامتداد، واختر اسمًا جديدًا.</li>
+<li>CSV مع BOM للعربية، وتنزيل برابط <code>download</code>.</li>
+</ul>
+<h2 id="تحديات"><a class="anchor" href="#تحديات" aria-hidden="true" tabindex="-1">#</a>تحديات</h2><div class="challenges" id="ch-0"><div class="ch-tabs" role="tablist"><button type="button" role="tab" class="ch-tab active" aria-selected="true" data-i="0">1. الصورة القديمة</button><button type="button" role="tab" class="ch-tab" aria-selected="false" data-i="1">2. بدون BOM</button><button type="button" role="tab" class="ch-tab" aria-selected="false" data-i="2">3. عمود جديد في الملف</button></div><div class="ch-panel" role="tabpanel"><div class="ch-num">التحدي 1 من 3</div><h4>الصورة القديمة</h4><p>ارفع صورتين لنفس الدورة. كم ملفًا في <code>uploads</code>؟ احذف الملف القديم عند رفع صورة جديدة.</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next">التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><p>ملفان: القاعدة تحفظ الجديد فقط، والقديم يبقى على القرص. في <code>UploadImage</code> قبل الحفظ:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Controllers/CoursesController.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code><span class="token class-name">CourseViewModel<span class="token punctuation">?</span></span> course <span class="token operator">=</span> <span class="token keyword">await</span> _service<span class="token punctuation">.</span><span class="token function">GetByIdAsync</span><span class="token punctuation">(</span>id<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span>course <span class="token operator">==</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token keyword">return</span> <span class="token function">NotFound</span><span class="token punctuation">(</span><span class="token keyword">new</span> <span class="token punctuation">{</span> message <span class="token operator">=</span> <span class="token string">"الدورة غير موجودة"</span> <span class="token punctuation">}</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">if</span> <span class="token punctuation">(</span>course<span class="token punctuation">.</span>ImageUrl <span class="token operator">!=</span> <span class="token keyword">null</span><span class="token punctuation">)</span>
+<span class="token punctuation">{</span>
+    <span class="token class-name"><span class="token keyword">string</span></span> oldFile <span class="token operator">=</span> Path<span class="token punctuation">.</span><span class="token function">Combine</span><span class="token punctuation">(</span>folder<span class="token punctuation">,</span> Path<span class="token punctuation">.</span><span class="token function">GetFileName</span><span class="token punctuation">(</span>course<span class="token punctuation">.</span>ImageUrl<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword">if</span> <span class="token punctuation">(</span>System<span class="token punctuation">.</span>IO<span class="token punctuation">.</span>File<span class="token punctuation">.</span><span class="token function">Exists</span><span class="token punctuation">(</span>oldFile<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">{</span>
+        System<span class="token punctuation">.</span>IO<span class="token punctuation">.</span>File<span class="token punctuation">.</span><span class="token function">Delete</span><span class="token punctuation">(</span>oldFile<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre></div><p><code>Path.GetFileName</code> يأخذ الاسم فقط من <code>/uploads/...</code>.</p>
+</div></div><div class="ch-panel" role="tabpanel" hidden><div class="ch-num">التحدي 2 من 3</div><h4>بدون BOM</h4><p>احذف مؤقتًا <code>GetPreamble()</code> (أرسل <code>Encoding.UTF8.GetBytes(...)</code> فقط)، ونزّل الملف، وافتحه في Excel. ماذا ترى؟</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next">التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><p>الأسماء العربية تظهر كرموز غريبة. بدون BOM، Excel لا يعرف أن الملف UTF-8. أما Notepad في Windows 10 و11 فيعرضه عادةً بشكل سليم.</p>
+</div></div><div class="ch-panel" role="tabpanel" hidden><div class="ch-num">التحدي 3 من 3</div><h4>عمود جديد في الملف</h4><p>أضف عمود «نسبة الحضور» إلى الملف.</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next" hidden>التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><p>في الـ <code>foreach</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Controllers/AttendanceController.cs</span><span class="code-lang">⁦C#⁩</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-csharp"><code><span class="token class-name"><span class="token keyword">int</span></span> total <span class="token operator">=</span> row<span class="token punctuation">.</span>PresentCount <span class="token operator">+</span> row<span class="token punctuation">.</span>AbsentCount<span class="token punctuation">;</span>
+<span class="token class-name"><span class="token keyword">int</span></span> percent <span class="token operator">=</span> total <span class="token operator">==</span> <span class="token number">0</span> <span class="token punctuation">?</span> <span class="token number">0</span> <span class="token punctuation">:</span> row<span class="token punctuation">.</span>PresentCount <span class="token operator">*</span> <span class="token number">100</span> <span class="token operator">/</span> total<span class="token punctuation">;</span></code></pre></div><p>وأضف <code>+ &quot;,&quot; + percent + &quot;%&quot;</code> في نهاية السطر، و<code>,نسبة الحضور</code> في سطر العناوين.</p>
+</div></div></div>
+  <nav class="pager" aria-label="التنقل بين الدروس">
+    <a class="pager-card prev" href="lesson-15.html"><span class="p-label">→ السابق: الدرس 15</span><span class="p-title">محوّل القيم (Value Converter)</span></a>
+    <a class="pager-card next" href="lesson-17.html"><span class="p-label">التالي: الدرس 17 ←</span><span class="p-title">خريطة الفروع (Leaflet)</span></a>
+  </nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><div class="toc-title">في هذه الصفحة</div><ul><li class="d2"><a href="#أين-نحفظ-الصورة">أين نحفظ الصورة؟</a></li><li class="d2"><a href="#الخطوة-1-عمود-جديد">الخطوة 1: عمود جديد</a></li><li class="d2"><a href="#الخطوة-2-القراءة-والحفظ-في-dbcourseservice">الخطوة 2: القراءة والحفظ في DbCourseService</a></li><li class="d2"><a href="#الخطوة-3-رفع-الصورة-في-الـ-controller">الخطوة 3: رفع الصورة في الـ Controller</a></li><li class="d2"><a href="#الخطوة-4-المتصفح-يرسل-ملفا">الخطوة 4: المتصفح يرسل ملفًا</a></li><li class="d2"><a href="#الخطوة-5-الصورة-في-البطاقة">الخطوة 5: الصورة في البطاقة</a></li><li class="d2"><a href="#الخطوة-6-ملف-الحضور-csv">الخطوة 6: ملف الحضور CSV</a></li><li class="d2"><a href="#الخطوة-7-رابط-التنزيل">الخطوة 7: رابط التنزيل</a></li><li class="d2"><a href="#الخطوة-8-جرب">الخطوة 8: جرّب</a></li><li class="d2"><a href="#كتاب-المشروع">كتاب المشروع</a></li><li class="d2"><a href="#ملخص">ملخص</a></li><li class="d2"><a href="#تحديات">تحديات</a></li></ul></nav>
+</div>
+<footer class="foot"><div class="foot-in">
+  <div><b>دليل تطوير الويب</b><p>دليل عملي لتعلّم تطوير الويب بالبناء: ⁦C#⁩ و⁦.NET 8⁩، وقاعدة بيانات SQL Server (LocalDB)، وHTML وCSS وJavaScript.</p></div>
+  <div><b>مصادر رسمية</b><ul>
+    <li><a href="https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements" target="_blank" rel="noopener">متطلبات Visual Studio 2022</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api?view=aspnetcore-8.0" target="_blank" rel="noopener">أول Web API في ASP.NET Core</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/sql/connect/ado-net/microsoft-ado-net-sql-server" target="_blank" rel="noopener">توثيق Microsoft.Data.SqlClient</a></li>
+    <li><a href="https://meyda.education.gov.il/files/CSIT/Eval_Int_Async_DB_02052024.pdf" target="_blank" rel="noopener">مخطط تقييم المشروع (وزارة التربية)</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener">استخدام fetch (MDN)</a></li>
+  </ul></div>
+</div></footer>
+<div class="search-modal" hidden role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search-box">
+    <div class="search-input"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="ابحث: SQL، fetch، interface…" aria-label="نص البحث"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+    <div class="search-foot">↑ ↓ للتنقّل · Enter للفتح</div>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بناء قاعدة البيانات · دليل تطوير الويب</title>
+<meta name="description" content="في هذا الدرس نصمّم قاعدة بيانات المركز الجماهيري ونبنيها في SQL Server (LocalDB): المستخدمون، الفروع، الدورات، التسجيلات، والحضور.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="topnav">
+  <div class="topnav-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>دليل تطوير الويب</span></a>
+    <button class="search-btn" type="button" aria-label="بحث"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-ph">ابحث في الدروس</span><kbd dir="ltr">Ctrl K</kbd></button>
+    <nav class="topnav-links" aria-label="روابط">
+      <a href="index.html">الرئيسية</a>
+      <a href="lesson-1.html" class="on">الدروس</a>
+      <a href="index.html#downloads">التنزيلات</a>
+    </nav>
+    <button class="icon-btn theme-btn" type="button" aria-label="تبديل الوضع الداكن"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="الدروس"><nav>
+  <div class="side-group">ابدأ هنا</div>
+  <ul><li><a href="index.html"><span class="num">•</span>عن الدليل</a></li><li><a href="book.html"><span class="num"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7h7M9 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>كتاب المشروع</a></li></ul>
+  <div class="side-group">الأساسيات</div>
+  <ul><li><a href="lesson-1.html"><span class="num">1</span>تثبيت Visual Studio 2022</a></li><li><a href="lesson-2.html"><span class="num">2</span>الخادم: ⁦C#⁩ وMVVM</a></li><li><a href="lesson-3.html" class="on" aria-current="page"><span class="num">3</span>قاعدة البيانات</a></li><li><a href="lesson-4.html"><span class="num">4</span>الاتصال بقاعدة البيانات</a></li><li><a href="lesson-5.html"><span class="num">5</span>الواجهة: HTML وCSS وJS</a></li><li><a href="lesson-6.html"><span class="num">6</span>طلبات HTTP وfetch</a></li><li><a href="lesson-7.html"><span class="num">7</span>الدخول والصلاحيات</a></li><li><a href="lesson-8.html"><span class="num">8</span>إدارة المستخدمين</a></li><li><a href="lesson-9.html"><span class="num">9</span>صفحة المشترك</a></li><li><a href="lesson-10.html"><span class="num">10</span>صفحة المدرّب</a></li></ul>
+  <div class="side-group">الإضافات</div>
+  <ul><li><a href="lesson-11.html"><span class="num">11</span>الوراثة في Views</a></li><li><a href="lesson-12.html"><span class="num">12</span>User Control</a></li><li><a href="lesson-13.html"><span class="num">13</span>Validation</a></li><li><a href="lesson-14.html"><span class="num">14</span>SQL Injection</a></li><li><a href="lesson-15.html"><span class="num">15</span>Value Converter</a></li><li><a href="lesson-16.html"><span class="num">16</span>الملفات</a></li><li><a href="lesson-17.html"><span class="num">17</span>الخرائط</a></li><li><a href="lesson-18.html"><span class="num">18</span>المؤقّتات</a></li><li><a href="lesson-19.html"><span class="num">19</span>الذكاء الاصطناعي</a></li></ul>
+  <div class="side-group">ملفات</div>
+  <ul><li><a href="index.html#downloads"><span class="num">↓</span>التنزيلات والحل الكامل</a></li></ul>
+</nav></aside><div class="scrim" hidden></div>
+<div class="layout">
+<main id="main" class="content">
+  <div class="crumbs"><a href="index.html">الرئيسية</a><span aria-hidden="true">‹</span><span>الدرس 3 من 19</span></div>
+  <h1>بناء قاعدة البيانات</h1>
+  <p class="lead">في هذا الدرس نصمّم قاعدة بيانات المركز الجماهيري ونبنيها في SQL Server (LocalDB): المستخدمون، الفروع، الدورات، التسجيلات، والحضور.</p>
+  <div class="callout learn"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>ستتعلم</span></div><div class="c-body"><ul>
+<li>ما هو الجدول، والمفتاح الأساسي، والمفتاح الأجنبي</li>
+<li>لماذا نحتاج <strong>جدول ربط</strong> بين المشتركين والدورات</li>
+<li>كيف ننشئ قاعدة بيانات في <strong>LocalDB</strong> من داخل Visual Studio</li>
+<li>أوامر SQL: <code>CREATE</code> و<code>INSERT</code> و<code>SELECT</code> و<code>JOIN</code> و<code>GROUP BY</code></li>
+</ul>
+</div></div><h2 id="تصميم-الجداول"><a class="anchor" href="#تصميم-الجداول" aria-hidden="true" tabindex="-1">#</a>تصميم الجداول</h2><p>النظام يحتاج خمسة جداول. أربعة منها جداول بيانات، وواحد (<code>Registrations</code>) جدول ربط.</p>
+<div class="tables">
+  <div class="tbl"><div class="tbl-h">Users</div><div class="pk">Id</div><div>FullName</div><div>Phone</div><div>BirthDate</div><div>UserName</div><div>PasswordHash</div><div>Salt</div><div>Role</div></div>
+  <div class="tbl"><div class="tbl-h">Branches</div><div class="pk">Id</div><div>Name</div><div>Address</div></div>
+  <div class="tbl"><div class="tbl-h">Courses</div><div class="pk">Id</div><div>Name</div><div class="fk">CoachId</div><div class="fk">BranchId</div><div>Day</div><div>StartTime</div><div>Price</div><div>Capacity</div></div>
+  <div class="tbl mid"><div class="tbl-h">Registrations</div><div class="pk">Id</div><div class="fk">ParticipantId</div><div class="fk">CourseId</div><div>RegisteredAt</div></div>
+  <div class="tbl"><div class="tbl-h">Attendance</div><div class="pk">Id</div><div class="fk">RegistrationId</div><div>SessionDate</div><div>IsPresent</div></div>
+</div>
+<p class="legend"><span class="pk">PK</span> مفتاح أساسي <span class="fk">FK</span> مفتاح أجنبي</p>
+
+<ul>
+<li><strong>المفتاح الأساسي (PK):</strong> رقم فريد لكل سطر. لا يتكرر أبدًا.</li>
+<li><strong>المفتاح الأجنبي (FK):</strong> رقم يشير إلى سطر في جدول آخر.</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th>العلاقة</th><th>المعنى</th></tr></thead><tbody><tr><td><code>Courses.CoachId → Users</code></td><td>لكل دورة مدرّب واحد. المدرّب قد يدرّس عدة دورات</td></tr><tr><td><code>Courses.BranchId → Branches</code></td><td>لكل دورة فرع واحد</td></tr><tr><td><code>Registrations</code></td><td>المشترك X سجّل في الدورة Y</td></tr><tr><td><code>Attendance.RegistrationId → Registrations</code></td><td>هل حضر هذا التسجيل لقاء يوم كذا؟</td></tr></tbody></table></div><div class="callout note"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ملاحظة</span><span class="c-title">لماذا كل الأشخاص في جدول Users واحد؟</span></div><div class="c-body"><p>المدير والمدرّب والمشترك كلهم يدخلون بنفس الطريقة: اسم مستخدم وكلمة مرور. الفرق الوحيد هو العمود <code>Role</code>. هكذا نكتب كود الدخول مرة واحدة فقط (الدرس 7).</p>
+</div></div><div class="callout note"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ملاحظة</span><span class="c-title">لماذا جدول Registrations؟</span></div><div class="c-body"><p>المشترك يستطيع أن يسجّل في عدة دورات، والدورة فيها عدة مشتركين. هذه علاقة <strong>كثير إلى كثير</strong>. نحلّها بجدول ثالث: كل سطر فيه يعني «المشترك X سجّل في الدورة Y».</p>
+</div></div><details class="callout deep"><summary><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>تعمّق</span><span class="c-title">التطبيع (Normalization) باختصار</span><span class="chev" aria-hidden="true"></span></summary><div class="c-body"><p>التطبيع يعني: كل معلومة تُحفظ في مكان واحد فقط.</p>
+<ul>
+<li><strong>1NF:</strong> كل خانة فيها قيمة واحدة. لا نكتب «روبوتيكا، رسم» في خانة واحدة.</li>
+<li><strong>2NF:</strong> كل عمود يعتمد على المفتاح كله. اسم المشترك لا يُحفظ في جدول التسجيلات، بل في جدول المستخدمين.</li>
+<li><strong>3NF:</strong> لا يعتمد عمود على عمود آخر غير المفتاح. لذلك لا نحفظ «اسم المدرّب» في جدول الدورات، بل رقمه فقط.</li>
+</ul>
+<p>لو حفظنا كل شيء في جدول واحد، سنكتب اسم المشترك وهاتفه مع كل دورة. وإذا غيّر رقمه، يجب أن نغيّره في عدة أماكن، وقد ننسى أحدها.</p>
+</div></details><h2 id="ما-هو-localdb"><a class="anchor" href="#ما-هو-localdb" aria-hidden="true" tabindex="-1">#</a>ما هو LocalDB؟</h2><p><strong>LocalDB</strong> نسخة صغيرة من <strong>SQL Server</strong> تعمل على حاسوبك فقط. لا تحتاج إعدادًا: ثبّتناها مع Visual Studio في الدرس 1. اسم الخادم دائمًا:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">اسم الخادم</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-text"><code>(localdb)\MSSQLLocalDB</code></pre></div><h2 id="الخطوة-1-افتح-sql-server-object-explorer"><a class="anchor" href="#الخطوة-1-افتح-sql-server-object-explorer" aria-hidden="true" tabindex="-1">#</a>الخطوة 1: افتح SQL Server Object Explorer</h2><ol>
+<li>في Visual Studio اختر <strong>View → SQL Server Object Explorer</strong>.</li>
+<li>افتح <strong>SQL Server</strong>. سترى <code>(localdb)\MSSQLLocalDB</code>.</li>
+</ol>
+<div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">لا أجد (localdb)\MSSQLLocalDB</span></div><div class="c-body"><p>اضغط زر <strong>Add SQL Server</strong> في أعلى النافذة، افتح <strong>Local</strong>، اختر <strong>MSSQLLocalDB</strong>، ثم <strong>Connect</strong>.</p>
+</div></div><h2 id="الخطوة-2-أنشئ-قاعدة-البيانات"><a class="anchor" href="#الخطوة-2-أنشئ-قاعدة-البيانات" aria-hidden="true" tabindex="-1">#</a>الخطوة 2: أنشئ قاعدة البيانات</h2><ol>
+<li>زر يمين على <code>(localdb)\MSSQLLocalDB</code> ← <strong>New Query</strong>.</li>
+<li>الصق السطر التالي.</li>
+<li>اضغط زر <strong>Execute</strong> (المثلث ▶ في أعلى النافذة) أو <strong>Ctrl+Shift+E</strong>.</li>
+</ol>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">New Query</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token keyword">CREATE</span> <span class="token keyword">DATABASE</span> MatnasDb<span class="token punctuation">;</span></code></pre></div><div class="callout check"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تحقّق</span></div><div class="c-body"><p>افتح <strong>Databases</strong> (زر يمين ← <strong>Refresh</strong> إذا لم تظهر). يجب أن ترى <code>MatnasDb</code>.</p>
+</div></div><h2 id="الخطوة-3-أنشئ-الجداول"><a class="anchor" href="#الخطوة-3-أنشئ-الجداول" aria-hidden="true" tabindex="-1">#</a>الخطوة 3: أنشئ الجداول</h2><ol>
+<li>في <strong>Solution Explorer</strong> أنشئ مجلدًا اسمه <code>sql</code> داخل المشروع. سنحفظ فيه كل ملفات SQL.</li>
+<li>زر يمين على <code>MatnasDb</code> ← <strong>New Query</strong>. هكذا كل الأوامر تعمل داخل قاعدة البيانات هذه.</li>
+<li>الصق الكود التالي، ثم <strong>Execute</strong>. احفظه أيضًا في الملف <code>sql/01-tables.sql</code>.</li>
+</ol>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">sql/01-tables.sql</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token comment">-- قاعدة بيانات المركز الجماهيري (SQL Server / LocalDB)</span>
+<span class="token comment">-- شغّل هذا الملف داخل قاعدة البيانات MatnasDb</span>
+
+<span class="token comment">-- 1) الفروع</span>
+<span class="token keyword">CREATE</span> <span class="token keyword">TABLE</span> Branches <span class="token punctuation">(</span>
+    Id      <span class="token keyword">INT</span> <span class="token keyword">IDENTITY</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">PRIMARY</span> <span class="token keyword">KEY</span><span class="token punctuation">,</span>
+    Name    NVARCHAR<span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">)</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    Address NVARCHAR<span class="token punctuation">(</span><span class="token number">200</span><span class="token punctuation">)</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">-- 2) المستخدمون: مدير، مدرّب، أو مشترك (كلهم في جدول واحد)</span>
+<span class="token keyword">CREATE</span> <span class="token keyword">TABLE</span> Users <span class="token punctuation">(</span>
+    Id           <span class="token keyword">INT</span> <span class="token keyword">IDENTITY</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">PRIMARY</span> <span class="token keyword">KEY</span><span class="token punctuation">,</span>
+    FullName     NVARCHAR<span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">)</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    Phone        <span class="token keyword">VARCHAR</span><span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span>   <span class="token operator">NOT</span> <span class="token boolean">NULL</span> <span class="token keyword">UNIQUE</span><span class="token punctuation">,</span>
+    BirthDate    <span class="token keyword">DATE</span>          <span class="token boolean">NULL</span><span class="token punctuation">,</span>              <span class="token comment">-- للمشتركين فقط</span>
+    UserName     <span class="token keyword">VARCHAR</span><span class="token punctuation">(</span><span class="token number">30</span><span class="token punctuation">)</span>   <span class="token operator">NOT</span> <span class="token boolean">NULL</span> <span class="token keyword">UNIQUE</span><span class="token punctuation">,</span>   <span class="token comment">-- اسم الدخول</span>
+    PasswordHash <span class="token keyword">VARBINARY</span><span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">)</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>          <span class="token comment">-- لا نحفظ كلمة المرور نفسها (الدرس 7)</span>
+    Salt         <span class="token keyword">VARBINARY</span><span class="token punctuation">(</span><span class="token number">16</span><span class="token punctuation">)</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    Role         <span class="token keyword">VARCHAR</span><span class="token punctuation">(</span><span class="token number">20</span><span class="token punctuation">)</span>   <span class="token operator">NOT</span> <span class="token boolean">NULL</span>
+        <span class="token keyword">CHECK</span> <span class="token punctuation">(</span>Role <span class="token operator">IN</span> <span class="token punctuation">(</span><span class="token string">'Admin'</span><span class="token punctuation">,</span> <span class="token string">'Coach'</span><span class="token punctuation">,</span> <span class="token string">'Participant'</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">-- 3) الدورات: لكل دورة مدرّب واحد وفرع واحد</span>
+<span class="token keyword">CREATE</span> <span class="token keyword">TABLE</span> Courses <span class="token punctuation">(</span>
+    Id        <span class="token keyword">INT</span> <span class="token keyword">IDENTITY</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">PRIMARY</span> <span class="token keyword">KEY</span><span class="token punctuation">,</span>
+    Name      NVARCHAR<span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">)</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    CoachId   <span class="token keyword">INT</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span> <span class="token keyword">FOREIGN</span> <span class="token keyword">KEY</span> <span class="token keyword">REFERENCES</span> Users<span class="token punctuation">(</span>Id<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    BranchId  <span class="token keyword">INT</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span> <span class="token keyword">FOREIGN</span> <span class="token keyword">KEY</span> <span class="token keyword">REFERENCES</span> Branches<span class="token punctuation">(</span>Id<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token keyword">Day</span>       NVARCHAR<span class="token punctuation">(</span><span class="token number">20</span><span class="token punctuation">)</span>  <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    StartTime <span class="token keyword">TIME</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span>       <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    Price     <span class="token keyword">INT</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span> <span class="token keyword">CHECK</span> <span class="token punctuation">(</span>Price <span class="token operator">>=</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    Capacity  <span class="token keyword">INT</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span> <span class="token keyword">CHECK</span> <span class="token punctuation">(</span>Capacity <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">)</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">-- 4) التسجيلات: جدول ربط بين المشتركين والدورات</span>
+<span class="token keyword">CREATE</span> <span class="token keyword">TABLE</span> Registrations <span class="token punctuation">(</span>
+    Id            <span class="token keyword">INT</span> <span class="token keyword">IDENTITY</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">PRIMARY</span> <span class="token keyword">KEY</span><span class="token punctuation">,</span>
+    ParticipantId <span class="token keyword">INT</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span> <span class="token keyword">FOREIGN</span> <span class="token keyword">KEY</span> <span class="token keyword">REFERENCES</span> Users<span class="token punctuation">(</span>Id<span class="token punctuation">)</span> <span class="token keyword">ON</span> <span class="token keyword">DELETE</span> <span class="token keyword">CASCADE</span><span class="token punctuation">,</span>
+    CourseId      <span class="token keyword">INT</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span> <span class="token keyword">FOREIGN</span> <span class="token keyword">KEY</span> <span class="token keyword">REFERENCES</span> Courses<span class="token punctuation">(</span>Id<span class="token punctuation">)</span> <span class="token keyword">ON</span> <span class="token keyword">DELETE</span> <span class="token keyword">CASCADE</span><span class="token punctuation">,</span>
+    RegisteredAt  DATETIME2<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span> <span class="token keyword">DEFAULT</span> SYSDATETIME<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token keyword">UNIQUE</span> <span class="token punctuation">(</span>ParticipantId<span class="token punctuation">,</span> CourseId<span class="token punctuation">)</span>              <span class="token comment">-- لا تسجيل مرتين لنفس الدورة</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">-- 5) الحضور: هل حضر المشترك اللقاء في هذا التاريخ؟</span>
+<span class="token keyword">CREATE</span> <span class="token keyword">TABLE</span> Attendance <span class="token punctuation">(</span>
+    Id             <span class="token keyword">INT</span> <span class="token keyword">IDENTITY</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span><span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">PRIMARY</span> <span class="token keyword">KEY</span><span class="token punctuation">,</span>
+    RegistrationId <span class="token keyword">INT</span>  <span class="token operator">NOT</span> <span class="token boolean">NULL</span> <span class="token keyword">FOREIGN</span> <span class="token keyword">KEY</span> <span class="token keyword">REFERENCES</span> Registrations<span class="token punctuation">(</span>Id<span class="token punctuation">)</span> <span class="token keyword">ON</span> <span class="token keyword">DELETE</span> <span class="token keyword">CASCADE</span><span class="token punctuation">,</span>
+    SessionDate    <span class="token keyword">DATE</span> <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    IsPresent      <span class="token keyword">BIT</span>  <span class="token operator">NOT</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span>
+    <span class="token keyword">UNIQUE</span> <span class="token punctuation">(</span>RegistrationId<span class="token punctuation">,</span> SessionDate<span class="token punctuation">)</span>          <span class="token comment">-- سطر واحد لكل لقاء</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>الكلمة</th><th>المعنى</th></tr></thead><tbody><tr><td><code>INT IDENTITY(1,1) PRIMARY KEY</code></td><td>رقم فريد يبدأ من 1 ويزيد تلقائيًا</td></tr><tr><td><code>NVARCHAR(100)</code></td><td>نص حتى 100 حرف، يدعم العربية</td></tr><tr><td><code>VARCHAR(10)</code></td><td>نص إنجليزي وأرقام فقط، مثل رقم الهاتف</td></tr><tr><td><code>VARBINARY(32)</code></td><td>بايتات (ليست نصًا). سنحفظ فيها كلمة المرور بعد التشفير</td></tr><tr><td><code>TIME(0)</code></td><td>ساعة بدون أجزاء من الثانية، مثل <code>16:00:00</code></td></tr><tr><td><code>NULL</code> / <code>NOT NULL</code></td><td>هل يمكن ترك الخانة فارغة؟</td></tr><tr><td><code>UNIQUE</code></td><td>لا يمكن أن تتكرر القيمة</td></tr><tr><td><code>CHECK (Role IN (...))</code></td><td>الدور واحد من ثلاثة فقط</td></tr><tr><td><code>FOREIGN KEY REFERENCES</code></td><td>ربط بجدول آخر</td></tr><tr><td><code>ON DELETE CASCADE</code></td><td>إذا حُذف المشترك، تُحذف تسجيلاته معه</td></tr><tr><td><code>DEFAULT SYSDATETIME()</code></td><td>إذا لم نكتب قيمة، نأخذ التاريخ والوقت الآن</td></tr></tbody></table></div><div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">ترتيب الجداول مهم</span></div><div class="c-body"><p>لا نستطيع إنشاء <code>Courses</code> قبل <code>Users</code> و<code>Branches</code>، لأن المفتاح الأجنبي يشير إلى جدول يجب أن يكون موجودًا. لذلك الترتيب في الملف: الفروع، المستخدمون، الدورات، التسجيلات، الحضور.</p>
+</div></div><h2 id="الخطوة-4-أضف-البيانات"><a class="anchor" href="#الخطوة-4-أضف-البيانات" aria-hidden="true" tabindex="-1">#</a>الخطوة 4: أضف البيانات</h2><p>امسح المحرر، الصق الكود التالي، ثم <strong>Execute</strong>. احفظه في <code>sql/02-seed.sql</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">sql/02-seed.sql</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token comment">-- بيانات أولية للتجربة (الحرف N قبل النص ضروري للعربية)</span>
+
+<span class="token keyword">INSERT</span> <span class="token keyword">INTO</span> Branches <span class="token punctuation">(</span>Name<span class="token punctuation">,</span> Address<span class="token punctuation">)</span> <span class="token keyword">VALUES</span>
+    <span class="token punctuation">(</span>N<span class="token string">'الفرع الرئيسي'</span><span class="token punctuation">,</span>   N<span class="token string">'شارع المدارس 10'</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'فرع الحي الشرقي'</span><span class="token punctuation">,</span> N<span class="token string">'شارع الزيتون 5'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">-- كلمة المرور لكل المستخدمين هنا: Matnas#2026</span>
+<span class="token comment">-- قيم Hash و Salt حُسبت مسبقًا بالطريقة التي سنتعلمها في الدرس 7</span>
+<span class="token keyword">INSERT</span> <span class="token keyword">INTO</span> Users <span class="token punctuation">(</span>FullName<span class="token punctuation">,</span> Phone<span class="token punctuation">,</span> BirthDate<span class="token punctuation">,</span> UserName<span class="token punctuation">,</span> Role<span class="token punctuation">,</span> PasswordHash<span class="token punctuation">,</span> Salt<span class="token punctuation">)</span> <span class="token keyword">VALUES</span>
+    <span class="token punctuation">(</span>N<span class="token string">'هالة عيسى'</span><span class="token punctuation">,</span> <span class="token string">'0501111111'</span><span class="token punctuation">,</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span> <span class="token string">'admin'</span><span class="token punctuation">,</span> <span class="token string">'Admin'</span><span class="token punctuation">,</span>
+     <span class="token number">0x199F5D0B12F43146E49F40D39DFE35FA35B9204E8772131EE980CD09B94D18F0</span><span class="token punctuation">,</span>
+     <span class="token number">0x3E82BABC880FED64F7B406188F4595A0</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'أحمد خليل'</span><span class="token punctuation">,</span> <span class="token string">'0521111111'</span><span class="token punctuation">,</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span> <span class="token string">'ahmad'</span><span class="token punctuation">,</span> <span class="token string">'Coach'</span><span class="token punctuation">,</span>
+     <span class="token number">0xA37674BB9055277BDAF5A043375A4AD4C97CFE003ADAAD04E7232228F485D74A</span><span class="token punctuation">,</span>
+     <span class="token number">0x6B899C2EC402B75D92BD25105BEECDE4</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'سلمى حداد'</span><span class="token punctuation">,</span> <span class="token string">'0522222222'</span><span class="token punctuation">,</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span> <span class="token string">'salma'</span><span class="token punctuation">,</span> <span class="token string">'Coach'</span><span class="token punctuation">,</span>
+     <span class="token number">0x48E33694743D55A37468D14B146D6806976410D44E521C97B8CB228B44B19656</span><span class="token punctuation">,</span>
+     <span class="token number">0x0DC44963CB5CA5D4BA2A9C48CF1F27FF</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'يوسف ناصر'</span><span class="token punctuation">,</span> <span class="token string">'0523333333'</span><span class="token punctuation">,</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span> <span class="token string">'yousef'</span><span class="token punctuation">,</span> <span class="token string">'Coach'</span><span class="token punctuation">,</span>
+     <span class="token number">0x1A4F11055F8D810E3625A2FF823FFC884B458C6B1222E9903268723B3D040260</span><span class="token punctuation">,</span>
+     <span class="token number">0xC800D5BCC322DB3FDAA78A10B5F558B7</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'ليلى منصور'</span><span class="token punctuation">,</span> <span class="token string">'0524444444'</span><span class="token punctuation">,</span> <span class="token boolean">NULL</span><span class="token punctuation">,</span> <span class="token string">'laila'</span><span class="token punctuation">,</span> <span class="token string">'Coach'</span><span class="token punctuation">,</span>
+     <span class="token number">0xEBADCEB732EAAB3458265FC53F41D42CD402CBB8B434676D3F809011BD9BC0EE</span><span class="token punctuation">,</span>
+     <span class="token number">0xC5FD444B2C5B4BF78DFE5894D9533FBE</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'سارة أحمد'</span><span class="token punctuation">,</span> <span class="token string">'0501234567'</span><span class="token punctuation">,</span> <span class="token string">'2012-03-15'</span><span class="token punctuation">,</span> <span class="token string">'sara'</span><span class="token punctuation">,</span> <span class="token string">'Participant'</span><span class="token punctuation">,</span>
+     <span class="token number">0x2F92D913DF66985C7C2765E0831F44E9B454DA114A70E6FA50C8B719E6AC1DFE</span><span class="token punctuation">,</span>
+     <span class="token number">0xA8438739055E0B7A4470235482EED311</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'محمد علي'</span><span class="token punctuation">,</span> <span class="token string">'0522345678'</span><span class="token punctuation">,</span> <span class="token string">'2011-07-02'</span><span class="token punctuation">,</span> <span class="token string">'mohammad'</span><span class="token punctuation">,</span> <span class="token string">'Participant'</span><span class="token punctuation">,</span>
+     <span class="token number">0x7B48CC326C99D4170B4447C39D00DADF06C25A842AB78A499D45686CFDB04E34</span><span class="token punctuation">,</span>
+     <span class="token number">0x3C1F92A41B2792F75E6196486FEAAE38</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'نور حسن'</span><span class="token punctuation">,</span> <span class="token string">'0543456789'</span><span class="token punctuation">,</span> <span class="token string">'2013-01-20'</span><span class="token punctuation">,</span> <span class="token string">'nour'</span><span class="token punctuation">,</span> <span class="token string">'Participant'</span><span class="token punctuation">,</span>
+     <span class="token number">0x5EE4BB361601B710E824CC54EE82129B96FDACFF452470554AE83EBF79AABB53</span><span class="token punctuation">,</span>
+     <span class="token number">0xA0D97637A36AFC9FD7EBD3AF556EDF15</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'آدم يوسف'</span><span class="token punctuation">,</span> <span class="token string">'0534567890'</span><span class="token punctuation">,</span> <span class="token string">'2010-11-09'</span><span class="token punctuation">,</span> <span class="token string">'adam'</span><span class="token punctuation">,</span> <span class="token string">'Participant'</span><span class="token punctuation">,</span>
+     <span class="token number">0x21DE91BA87B0F4D798C66D91AF4C0A81329AC415C700AA1D6CD22F3AD82CAC6D</span><span class="token punctuation">,</span>
+     <span class="token number">0x1612EADE21542176826923948BDE4A6B</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">-- المدرّبون: أحمد = 2، سلمى = 3، يوسف = 4، ليلى = 5</span>
+<span class="token keyword">INSERT</span> <span class="token keyword">INTO</span> Courses <span class="token punctuation">(</span>Name<span class="token punctuation">,</span> CoachId<span class="token punctuation">,</span> BranchId<span class="token punctuation">,</span> <span class="token keyword">Day</span><span class="token punctuation">,</span> StartTime<span class="token punctuation">,</span> Price<span class="token punctuation">,</span> Capacity<span class="token punctuation">)</span> <span class="token keyword">VALUES</span>
+    <span class="token punctuation">(</span>N<span class="token string">'روبوتيكا'</span><span class="token punctuation">,</span>        <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> N<span class="token string">'الأحد'</span><span class="token punctuation">,</span>    <span class="token string">'16:00'</span><span class="token punctuation">,</span> <span class="token number">250</span><span class="token punctuation">,</span> <span class="token number">12</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'رسم وفنون'</span><span class="token punctuation">,</span>       <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> N<span class="token string">'الإثنين'</span><span class="token punctuation">,</span>  <span class="token string">'17:00'</span><span class="token punctuation">,</span> <span class="token number">180</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'كرة قدم'</span><span class="token punctuation">,</span>         <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> N<span class="token string">'الثلاثاء'</span><span class="token punctuation">,</span> <span class="token string">'18:00'</span><span class="token punctuation">,</span> <span class="token number">150</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span>N<span class="token string">'غيتار للمبتدئين'</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> N<span class="token string">'الأربعاء'</span><span class="token punctuation">,</span> <span class="token string">'16:30'</span><span class="token punctuation">,</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">-- المشتركون: سارة = 6، محمد = 7، نور = 8، آدم = 9</span>
+<span class="token keyword">INSERT</span> <span class="token keyword">INTO</span> Registrations <span class="token punctuation">(</span>ParticipantId<span class="token punctuation">,</span> CourseId<span class="token punctuation">)</span> <span class="token keyword">VALUES</span>
+    <span class="token punctuation">(</span><span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span><span class="token number">7</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span><span class="token number">8</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span><span class="token number">9</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span><span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">-- حضور لقاءَين في دورة الروبوتيكا (التسجيلات 1 و 2)</span>
+<span class="token keyword">INSERT</span> <span class="token keyword">INTO</span> Attendance <span class="token punctuation">(</span>RegistrationId<span class="token punctuation">,</span> SessionDate<span class="token punctuation">,</span> IsPresent<span class="token punctuation">)</span> <span class="token keyword">VALUES</span>
+    <span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token string">'2026-11-22'</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token string">'2026-11-22'</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token string">'2026-11-29'</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    <span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> <span class="token string">'2026-11-29'</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div><div class="callout note"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ملاحظة</span><span class="c-title">ما هذه الأرقام الطويلة 0x...؟</span></div><div class="c-body"><p>هذه كلمات المرور بعد التشفير. كلمة المرور لكل المستخدمين هي <code>Matnas#2026</code>. في الدرس 7 سنتعلم كيف حسبناها، ولماذا لا نحفظ كلمة المرور نفسها أبدًا.</p>
+</div></div><div class="callout check"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تحقّق</span></div><div class="c-body"><p>افتح <code>MatnasDb → Tables</code>، زر يمين على <code>dbo.Users</code> ← <strong>View Data</strong>. يجب أن ترى 9 مستخدمين: مدير واحد، 4 مدرّبين، و4 مشتركين. دورة الغيتار فيها مكانان فقط، وكلاهما محجوز. سنستفيد من ذلك لاحقًا لتجربة «الدورة ممتلئة».</p>
+</div></div><div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">الحرف N قبل النص العربي</span></div><div class="c-body"><p>اكتب دائمًا <code>N&#39;روبوتيكا&#39;</code> وليس <code>&#39;روبوتيكا&#39;</code>. بدون الحرف <code>N</code> قد تُحفظ الحروف العربية كعلامات <code>?</code>، وقد لا يجد البحث شيئًا.</p>
+</div></div><h2 id="أوامر-البحث-select"><a class="anchor" href="#أوامر-البحث-select" aria-hidden="true" tabindex="-1">#</a>أوامر البحث SELECT</h2><p>افتح <strong>New Query</strong> على <code>MatnasDb</code> وجرّب هذه الأوامر. كلها للقراءة فقط.</p>
+<h3 id="الدورات-الأرخص-من-200"><a class="anchor" href="#الدورات-الأرخص-من-200" aria-hidden="true" tabindex="-1">#</a>الدورات الأرخص من 200</h3><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">New Query</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token keyword">SELECT</span> Name<span class="token punctuation">,</span> Price
+<span class="token keyword">FROM</span> Courses
+<span class="token keyword">WHERE</span> Price <span class="token operator">&lt;</span> <span class="token number">200</span>
+<span class="token keyword">ORDER</span> <span class="token keyword">BY</span> Price<span class="token punctuation">;</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Price</th></tr></thead><tbody><tr><td>كرة قدم</td><td>150</td></tr><tr><td>رسم وفنون</td><td>180</td></tr></tbody></table></div><h3 id="كم-مستخدما-من-كل-دور"><a class="anchor" href="#كم-مستخدما-من-كل-دور" aria-hidden="true" tabindex="-1">#</a>كم مستخدمًا من كل دور؟</h3><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">New Query</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token keyword">SELECT</span> Role<span class="token punctuation">,</span> <span class="token function">COUNT</span><span class="token punctuation">(</span><span class="token operator">*</span><span class="token punctuation">)</span> <span class="token keyword">AS</span> Total
+<span class="token keyword">FROM</span> Users
+<span class="token keyword">GROUP</span> <span class="token keyword">BY</span> Role<span class="token punctuation">;</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>Role</th><th>Total</th></tr></thead><tbody><tr><td>Admin</td><td>1</td></tr><tr><td>Coach</td><td>4</td></tr><tr><td>Participant</td><td>4</td></tr></tbody></table></div><h3 id="الدورة-مع-اسم-المدرب-والفرع-join"><a class="anchor" href="#الدورة-مع-اسم-المدرب-والفرع-join" aria-hidden="true" tabindex="-1">#</a>الدورة مع اسم المدرّب والفرع (JOIN)</h3><p><code>JOIN</code> يجمع سطورًا من عدة جداول حسب المفاتيح. الحرف بعد اسم الجدول (<code>c</code>، <code>u</code>، <code>b</code>) اسم قصير له:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">New Query</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token keyword">SELECT</span> c<span class="token punctuation">.</span>Name<span class="token punctuation">,</span> u<span class="token punctuation">.</span>FullName <span class="token keyword">AS</span> Coach<span class="token punctuation">,</span> b<span class="token punctuation">.</span>Name <span class="token keyword">AS</span> Branch
+<span class="token keyword">FROM</span> Courses c
+<span class="token keyword">JOIN</span> Users u    <span class="token keyword">ON</span> u<span class="token punctuation">.</span>Id <span class="token operator">=</span> c<span class="token punctuation">.</span>CoachId
+<span class="token keyword">JOIN</span> Branches b <span class="token keyword">ON</span> b<span class="token punctuation">.</span>Id <span class="token operator">=</span> c<span class="token punctuation">.</span>BranchId
+<span class="token keyword">ORDER</span> <span class="token keyword">BY</span> c<span class="token punctuation">.</span>Id<span class="token punctuation">;</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Coach</th><th>Branch</th></tr></thead><tbody><tr><td>روبوتيكا</td><td>أحمد خليل</td><td>الفرع الرئيسي</td></tr><tr><td>رسم وفنون</td><td>سلمى حداد</td><td>الفرع الرئيسي</td></tr><tr><td>كرة قدم</td><td>يوسف ناصر</td><td>فرع الحي الشرقي</td></tr><tr><td>غيتار للمبتدئين</td><td>ليلى منصور</td><td>فرع الحي الشرقي</td></tr></tbody></table></div><h3 id="كم-مشتركا-في-كل-دورة-group-by"><a class="anchor" href="#كم-مشتركا-في-كل-دورة-group-by" aria-hidden="true" tabindex="-1">#</a>كم مشتركًا في كل دورة؟ (GROUP BY)</h3><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">New Query</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token keyword">SELECT</span> c<span class="token punctuation">.</span>Name<span class="token punctuation">,</span> <span class="token function">COUNT</span><span class="token punctuation">(</span>r<span class="token punctuation">.</span>Id<span class="token punctuation">)</span> <span class="token keyword">AS</span> Registered<span class="token punctuation">,</span> c<span class="token punctuation">.</span>Capacity
+<span class="token keyword">FROM</span> Courses c
+<span class="token keyword">LEFT</span> <span class="token keyword">JOIN</span> Registrations r <span class="token keyword">ON</span> r<span class="token punctuation">.</span>CourseId <span class="token operator">=</span> c<span class="token punctuation">.</span>Id
+<span class="token keyword">GROUP</span> <span class="token keyword">BY</span> c<span class="token punctuation">.</span>Id<span class="token punctuation">,</span> c<span class="token punctuation">.</span>Name<span class="token punctuation">,</span> c<span class="token punctuation">.</span>Capacity
+<span class="token keyword">ORDER</span> <span class="token keyword">BY</span> c<span class="token punctuation">.</span>Id<span class="token punctuation">;</span></code></pre></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Registered</th><th>Capacity</th></tr></thead><tbody><tr><td>روبوتيكا</td><td>2</td><td>12</td></tr><tr><td>رسم وفنون</td><td>1</td><td>10</td></tr><tr><td>كرة قدم</td><td>0</td><td>20</td></tr><tr><td>غيتار للمبتدئين</td><td>2</td><td>2</td></tr></tbody></table></div><div class="callout note"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ملاحظة</span><span class="c-title">لماذا LEFT JOIN؟</span></div><div class="c-body"><p><code>JOIN</code> العادي يعرض فقط الدورات التي فيها تسجيلات. <code>LEFT JOIN</code> يعرض <strong>كل</strong> الدورات، حتى التي فيها 0 مشتركين.</p>
+</div></div><div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">قاعدة GROUP BY في SQL Server</span></div><div class="c-body"><p>كل عمود في <code>SELECT</code> ليس داخل <code>COUNT</code> (أو دالة تجميع أخرى) يجب أن يُكتب في <code>GROUP BY</code>. إذا نسيت أحدها يظهر خطأ.</p>
+</div></div><h2 id="جرب-القيود"><a class="anchor" href="#جرب-القيود" aria-hidden="true" tabindex="-1">#</a>جرّب القيود</h2><p>القيود تحمي البيانات من الأخطاء. جرّب كل أمر في الجدول، وسترى رسالة خطأ. هذا هو المطلوب. رقم الخطأ مهم: سنستخدمه في ⁦C#⁩ لاحقًا.</p>
+<div class="table-wrap"><table><thead><tr><th>ماذا نجرّب؟</th><th>رقم الخطأ</th><th>بداية الرسالة</th></tr></thead><tbody><tr><td>مستخدم جديد برقم هاتف موجود <code>0501234567</code></td><td>2627</td><td><code>Violation of UNIQUE KEY constraint</code></td></tr><tr><td>مستخدم بدور <code>Teacher</code></td><td>547</td><td><code>The INSERT statement conflicted with the CHECK constraint</code></td></tr><tr><td>دورة بسعر <code>-50</code></td><td>547</td><td><code>The INSERT statement conflicted with the CHECK constraint</code></td></tr><tr><td>تسجيل في دورة رقم <code>99</code> غير موجودة</td><td>547</td><td><code>The INSERT statement conflicted with the FOREIGN KEY constraint</code></td></tr><tr><td>تسجيل سارة (6) في الروبوتيكا (1) مرة ثانية</td><td>2627</td><td><code>Violation of UNIQUE KEY constraint</code></td></tr><tr><td>حذف المدرّب أحمد (2) وله دورة</td><td>547</td><td><code>The DELETE statement conflicted with the REFERENCE constraint</code></td></tr></tbody></table></div><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">New Query</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token keyword">INSERT</span> <span class="token keyword">INTO</span> Registrations <span class="token punctuation">(</span>ParticipantId<span class="token punctuation">,</span> CourseId<span class="token punctuation">)</span> <span class="token keyword">VALUES</span> <span class="token punctuation">(</span><span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">;</span></code></pre></div><h2 id="كتاب-المشروع"><a class="anchor" href="#كتاب-المشروع" aria-hidden="true" tabindex="-1">#</a>كتاب المشروع</h2><div class="callout book"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7h7M9 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>كتاب المشروع</span><span class="c-title">فصل «قاعدة البيانات» وفصل «تحليل النظام»</span></div><div class="c-body"><ol>
+<li>في <strong>تحليل النظام ← ERD</strong> ارسم الكيانات (مستخدم، فرع، دورة، حضور) والعلاقات بينها: مدرّب <strong>يدرّس</strong> دورات (1 إلى كثير)، مشترك <strong>يسجّل</strong> في دورات (كثير إلى كثير).</li>
+<li>في <strong>قاعدة البيانات ← مخطط DSD</strong> ارسم الجداول الخمسة مع أسهم من كل FK إلى الـ PK الذي يشير إليه.</li>
+<li>لكل جدول اكتب جدولًا في الكتاب بهذه الأعمدة: اسم الحقل، النوع، مفتاح (PK/FK)، شرح. مثال:</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th>الحقل</th><th>النوع</th><th>مفتاح</th><th>شرح</th></tr></thead><tbody><tr><td>Id</td><td>INT</td><td>PK</td><td>رقم الدورة</td></tr><tr><td>CoachId</td><td>INT</td><td>FK → Users</td><td>المدرّب</td></tr><tr><td>Price</td><td>INT</td><td></td><td>السعر بالشيكل، 0 أو أكثر</td></tr></tbody></table></div><ol start="4">
+<li>اكتب بوضوح: <code>Registrations</code> هو <strong>جدول الربط</strong> بين <code>Users</code> و<code>Courses</code>. سُلّم التقييم يطلب 4 جداول بيانات وجدول ربط واحدًا على الأقل.</li>
+<li>خذ صورة شاشة لـ <code>MatnasDb → Tables</code> في SQL Server Object Explorer.</li>
+</ol>
+</div></div><h2 id="ملخص"><a class="anchor" href="#ملخص" aria-hidden="true" tabindex="-1">#</a>ملخص</h2><ul>
+<li>صمّمنا 5 جداول: <code>Users</code> و<code>Branches</code> و<code>Courses</code> و<code>Attendance</code>، وجدول الربط <code>Registrations</code>.</li>
+<li>استخدمنا PK وFK و<code>UNIQUE</code> و<code>CHECK</code> لحماية البيانات.</li>
+<li>أنشأنا <code>MatnasDb</code> في LocalDB، وأضفنا بيانات أولية.</li>
+<li>تعلّمنا <code>SELECT</code> و<code>WHERE</code> و<code>ORDER BY</code> و<code>JOIN</code> و<code>GROUP BY</code>.</li>
+</ul>
+<h2 id="تحديات"><a class="anchor" href="#تحديات" aria-hidden="true" tabindex="-1">#</a>تحديات</h2><div class="challenges" id="ch-0"><div class="ch-tabs" role="tablist"><button type="button" role="tab" class="ch-tab active" aria-selected="true" data-i="0">1. دورات المدرّب أحمد</button><button type="button" role="tab" class="ch-tab" aria-selected="false" data-i="1">2. من حضر؟</button><button type="button" role="tab" class="ch-tab" aria-selected="false" data-i="2">3. الدورات الممتلئة</button></div><div class="ch-panel" role="tabpanel"><div class="ch-num">التحدي 1 من 3</div><h4>دورات المدرّب أحمد</h4><p>اكتب أمرًا يعرض اسم كل دورة يدرّسها المستخدم <code>ahmad</code> وساعة بدايتها.</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next">التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">New Query</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token keyword">SELECT</span> c<span class="token punctuation">.</span>Name<span class="token punctuation">,</span> c<span class="token punctuation">.</span>StartTime
+<span class="token keyword">FROM</span> Courses c
+<span class="token keyword">JOIN</span> Users u <span class="token keyword">ON</span> u<span class="token punctuation">.</span>Id <span class="token operator">=</span> c<span class="token punctuation">.</span>CoachId
+<span class="token keyword">WHERE</span> u<span class="token punctuation">.</span>UserName <span class="token operator">=</span> <span class="token string">'ahmad'</span><span class="token punctuation">;</span></code></pre></div><p>النتيجة: روبوتيكا، <code>16:00:00</code>.</p>
+</div></div><div class="ch-panel" role="tabpanel" hidden><div class="ch-num">التحدي 2 من 3</div><h4>من حضر؟</h4><p>اكتب أمرًا يعرض اسم المشترك، تاريخ اللقاء، وهل حضر. ستحتاج ثلاثة جداول.</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next">التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">New Query</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token keyword">SELECT</span> u<span class="token punctuation">.</span>FullName<span class="token punctuation">,</span> a<span class="token punctuation">.</span>SessionDate<span class="token punctuation">,</span> a<span class="token punctuation">.</span>IsPresent
+<span class="token keyword">FROM</span> Attendance a
+<span class="token keyword">JOIN</span> Registrations r <span class="token keyword">ON</span> r<span class="token punctuation">.</span>Id <span class="token operator">=</span> a<span class="token punctuation">.</span>RegistrationId
+<span class="token keyword">JOIN</span> Users u         <span class="token keyword">ON</span> u<span class="token punctuation">.</span>Id <span class="token operator">=</span> r<span class="token punctuation">.</span>ParticipantId
+<span class="token keyword">ORDER</span> <span class="token keyword">BY</span> a<span class="token punctuation">.</span>SessionDate<span class="token punctuation">,</span> u<span class="token punctuation">.</span>FullName<span class="token punctuation">;</span></code></pre></div><p>النتيجة 4 سطور. محمد علي لم يحضر يوم <code>2026-11-29</code> (<code>IsPresent = 0</code>).</p>
+</div></div><div class="ch-panel" role="tabpanel" hidden><div class="ch-num">التحدي 3 من 3</div><h4>الدورات الممتلئة</h4><p>اكتب أمرًا يعرض فقط الدورات الممتلئة.</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next" hidden>التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><p>نستخدم <code>HAVING</code> لأن الشرط على نتيجة <code>COUNT</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">New Query</span><span class="code-lang">SQL</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-sql"><code><span class="token keyword">SELECT</span> c<span class="token punctuation">.</span>Name
+<span class="token keyword">FROM</span> Courses c
+<span class="token keyword">LEFT</span> <span class="token keyword">JOIN</span> Registrations r <span class="token keyword">ON</span> r<span class="token punctuation">.</span>CourseId <span class="token operator">=</span> c<span class="token punctuation">.</span>Id
+<span class="token keyword">GROUP</span> <span class="token keyword">BY</span> c<span class="token punctuation">.</span>Id<span class="token punctuation">,</span> c<span class="token punctuation">.</span>Name<span class="token punctuation">,</span> c<span class="token punctuation">.</span>Capacity
+<span class="token keyword">HAVING</span> <span class="token function">COUNT</span><span class="token punctuation">(</span>r<span class="token punctuation">.</span>Id<span class="token punctuation">)</span> <span class="token operator">>=</span> c<span class="token punctuation">.</span>Capacity<span class="token punctuation">;</span></code></pre></div><p>النتيجة: غيتار للمبتدئين.</p>
+</div></div></div>
+  <nav class="pager" aria-label="التنقل بين الدروس">
+    <a class="pager-card prev" href="lesson-2.html"><span class="p-label">→ السابق: الدرس 2</span><span class="p-title">جانب الخادم — ⁦C#⁩ وMVVM</span></a>
+    <a class="pager-card next" href="lesson-4.html"><span class="p-label">التالي: الدرس 4 ←</span><span class="p-title">الاتصال بقاعدة البيانات</span></a>
+  </nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><div class="toc-title">في هذه الصفحة</div><ul><li class="d2"><a href="#تصميم-الجداول">تصميم الجداول</a></li><li class="d2"><a href="#ما-هو-localdb">ما هو LocalDB؟</a></li><li class="d2"><a href="#الخطوة-1-افتح-sql-server-object-explorer">الخطوة 1: افتح SQL Server Object Explorer</a></li><li class="d2"><a href="#الخطوة-2-أنشئ-قاعدة-البيانات">الخطوة 2: أنشئ قاعدة البيانات</a></li><li class="d2"><a href="#الخطوة-3-أنشئ-الجداول">الخطوة 3: أنشئ الجداول</a></li><li class="d2"><a href="#الخطوة-4-أضف-البيانات">الخطوة 4: أضف البيانات</a></li><li class="d2"><a href="#أوامر-البحث-select">أوامر البحث SELECT</a></li><li class="d3"><a href="#الدورات-الأرخص-من-200">الدورات الأرخص من 200</a></li><li class="d3"><a href="#كم-مستخدما-من-كل-دور">كم مستخدمًا من كل دور؟</a></li><li class="d3"><a href="#الدورة-مع-اسم-المدرب-والفرع-join">الدورة مع اسم المدرّب والفرع (JOIN)</a></li><li class="d3"><a href="#كم-مشتركا-في-كل-دورة-group-by">كم مشتركًا في كل دورة؟ (GROUP BY)</a></li><li class="d2"><a href="#جرب-القيود">جرّب القيود</a></li><li class="d2"><a href="#كتاب-المشروع">كتاب المشروع</a></li><li class="d2"><a href="#ملخص">ملخص</a></li><li class="d2"><a href="#تحديات">تحديات</a></li></ul></nav>
+</div>
+<footer class="foot"><div class="foot-in">
+  <div><b>دليل تطوير الويب</b><p>دليل عملي لتعلّم تطوير الويب بالبناء: ⁦C#⁩ و⁦.NET 8⁩، وقاعدة بيانات SQL Server (LocalDB)، وHTML وCSS وJavaScript.</p></div>
+  <div><b>مصادر رسمية</b><ul>
+    <li><a href="https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements" target="_blank" rel="noopener">متطلبات Visual Studio 2022</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api?view=aspnetcore-8.0" target="_blank" rel="noopener">أول Web API في ASP.NET Core</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/sql/connect/ado-net/microsoft-ado-net-sql-server" target="_blank" rel="noopener">توثيق Microsoft.Data.SqlClient</a></li>
+    <li><a href="https://meyda.education.gov.il/files/CSIT/Eval_Int_Async_DB_02052024.pdf" target="_blank" rel="noopener">مخطط تقييم المشروع (وزارة التربية)</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener">استخدام fetch (MDN)</a></li>
+  </ul></div>
+</div></footer>
+<div class="search-modal" hidden role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search-box">
+    <div class="search-input"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="ابحث: SQL، fetch، interface…" aria-label="نص البحث"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+    <div class="search-foot">↑ ↓ للتنقّل · Enter للفتح</div>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>

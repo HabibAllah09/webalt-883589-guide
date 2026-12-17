@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تثبيت Visual Studio 2022 · دليل تطوير الويب</title>
+<meta name="description" content="في هذا الدرس نجهّز جهازك للعمل. سنثبّت Visual Studio 2022 Community، ونتأكد أن .NET 8 موجود، ثم ننشئ أول مشروع ونشغّله.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"</script>
+</head>
+<body class="lesson">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="topnav">
+  <div class="topnav-in">
+    <button class="icon-btn menu-btn" type="button" aria-label="القائمة" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span>دليل تطوير الويب</span></a>
+    <button class="search-btn" type="button" aria-label="بحث"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="search-ph">ابحث في الدروس</span><kbd dir="ltr">Ctrl K</kbd></button>
+    <nav class="topnav-links" aria-label="روابط">
+      <a href="index.html">الرئيسية</a>
+      <a href="lesson-1.html" class="on">الدروس</a>
+      <a href="index.html#downloads">التنزيلات</a>
+    </nav>
+    <button class="icon-btn theme-btn" type="button" aria-label="تبديل الوضع الداكن"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+<aside class="sidebar" aria-label="الدروس"><nav>
+  <div class="side-group">ابدأ هنا</div>
+  <ul><li><a href="index.html"><span class="num">•</span>عن الدليل</a></li><li><a href="book.html"><span class="num"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7h7M9 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>كتاب المشروع</a></li></ul>
+  <div class="side-group">الأساسيات</div>
+  <ul><li><a href="lesson-1.html" class="on" aria-current="page"><span class="num">1</span>تثبيت Visual Studio 2022</a></li><li><a href="lesson-2.html"><span class="num">2</span>الخادم: ⁦C#⁩ وMVVM</a></li><li><a href="lesson-3.html"><span class="num">3</span>قاعدة البيانات</a></li><li><a href="lesson-4.html"><span class="num">4</span>الاتصال بقاعدة البيانات</a></li><li><a href="lesson-5.html"><span class="num">5</span>الواجهة: HTML وCSS وJS</a></li><li><a href="lesson-6.html"><span class="num">6</span>طلبات HTTP وfetch</a></li><li><a href="lesson-7.html"><span class="num">7</span>الدخول والصلاحيات</a></li><li><a href="lesson-8.html"><span class="num">8</span>إدارة المستخدمين</a></li><li><a href="lesson-9.html"><span class="num">9</span>صفحة المشترك</a></li><li><a href="lesson-10.html"><span class="num">10</span>صفحة المدرّب</a></li></ul>
+  <div class="side-group">الإضافات</div>
+  <ul><li><a href="lesson-11.html"><span class="num">11</span>الوراثة في Views</a></li><li><a href="lesson-12.html"><span class="num">12</span>User Control</a></li><li><a href="lesson-13.html"><span class="num">13</span>Validation</a></li><li><a href="lesson-14.html"><span class="num">14</span>SQL Injection</a></li><li><a href="lesson-15.html"><span class="num">15</span>Value Converter</a></li><li><a href="lesson-16.html"><span class="num">16</span>الملفات</a></li><li><a href="lesson-17.html"><span class="num">17</span>الخرائط</a></li><li><a href="lesson-18.html"><span class="num">18</span>المؤقّتات</a></li><li><a href="lesson-19.html"><span class="num">19</span>الذكاء الاصطناعي</a></li></ul>
+  <div class="side-group">ملفات</div>
+  <ul><li><a href="index.html#downloads"><span class="num">↓</span>التنزيلات والحل الكامل</a></li></ul>
+</nav></aside><div class="scrim" hidden></div>
+<div class="layout">
+<main id="main" class="content">
+  <div class="crumbs"><a href="index.html">الرئيسية</a><span aria-hidden="true">‹</span><span>الدرس 1 من 19</span></div>
+  <h1>تثبيت Visual Studio 2022</h1>
+  <p class="lead">في هذا الدرس نجهّز جهازك للعمل. سنثبّت Visual Studio 2022 Community، ونتأكد أن ⁦.NET 8⁩ موجود، ثم ننشئ أول مشروع ونشغّله.</p>
+  <div class="callout learn"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>ستتعلم</span></div><div class="c-body"><ul>
+<li>كيف تنزّل Visual Studio 2022 Community (وليس 2026)</li>
+<li>أي «حزمة عمل» (Workload) تختار</li>
+<li>كيف تتأكد أن ⁦.NET 8⁩ مثبّت</li>
+<li>كيف تنشئ مشروع <strong>MatnasApi</strong> وتشغّله لأول مرة</li>
+</ul>
+</div></div><h2 id="قبل-أن-تبدأ"><a class="anchor" href="#قبل-أن-تبدأ" aria-hidden="true" tabindex="-1">#</a>قبل أن تبدأ</h2><p>تأكد أن جهازك مناسب:</p>
+<div class="table-wrap"><table><thead><tr><th>المطلوب</th><th>الحد الأدنى</th><th>الأفضل</th></tr></thead><tbody><tr><td>نظام التشغيل</td><td>Windows 11 (64-bit)</td><td>Windows 11 (64-bit)</td></tr><tr><td>الذاكرة (RAM)</td><td>⁦4 GB⁩</td><td>⁦16 GB⁩</td></tr><tr><td>مساحة القرص</td><td>⁦20–50 GB⁩ للتثبيت المعتاد</td><td>قرص SSD</td></tr><tr><td>صلاحيات</td><td>حساب مدير (Administrator)</td><td>—</td></tr></tbody></table></div><div class="callout note"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ملاحظة</span><span class="c-title">من أين هذه الأرقام؟</span></div><div class="c-body"><p>من صفحة <a href="https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements" target="_blank" rel="noopener">متطلبات النظام الرسمية لـ Visual Studio 2022</a>.</p>
+</div></div><h2 id="الخطوة-1-نزل-البرنامج"><a class="anchor" href="#الخطوة-1-نزل-البرنامج" aria-hidden="true" tabindex="-1">#</a>الخطوة 1: نزّل البرنامج</h2><p>اضغط على الرابط التالي، وسيبدأ تنزيل ملف صغير اسمه <code>vs_Community.exe</code>:</p>
+<p><a class="big-link" href="https://aka.ms/vs/17/release/vs_community.exe">تنزيل Visual Studio 2022 Community</a></p>
+<div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">لا تنزّل من الصفحة الرئيسية</span></div><div class="c-body"><p>صفحة التنزيل الرئيسية لموقع Visual Studio تعرض اليوم <strong>Visual Studio 2026</strong>. في هذا الدليل نستخدم <strong>2022</strong>، لذلك استعمل الرابط أعلاه فقط. الرقم <code>17</code> في الرابط هو رقم إصدار Visual Studio 2022.</p>
+</div></div><h2 id="الخطوة-2-اختر-حزمة-العمل"><a class="anchor" href="#الخطوة-2-اختر-حزمة-العمل" aria-hidden="true" tabindex="-1">#</a>الخطوة 2: اختر حزمة العمل</h2><ol>
+<li>شغّل الملف <code>vs_Community.exe</code> ووافق على الصلاحيات.</li>
+<li>سيفتح برنامج <strong>Visual Studio Installer</strong>.</li>
+<li>في تبويب <strong>Workloads</strong> اختر: <strong>ASP.NET and web development</strong>.</li>
+<li>في القائمة الجانبية <strong>Installation details</strong> تأكد أن <strong>⁦.NET 8.0⁩ Runtime</strong> موجود.</li>
+<li>في نفس القائمة سترى <strong>SQL Server Express 2019 LocalDB</strong>. هذه قاعدة البيانات التي سنستخدمها من الدرس 3، وهي تأتي مع هذه الحزمة تلقائيًا.</li>
+<li>اضغط <strong>Install</strong> وانتظر حتى ينتهي التثبيت.</li>
+</ol>
+<div class="options"><div class="options-head">حزمة العمل المطلوبة</div><ul><li class="on"><span class="box" aria-hidden="true"></span><span class="opt" dir="ltr">ASP.NET and web development</span><span class="state">حدّد</span></li><li class="on"><span class="box" aria-hidden="true"></span><span class="opt" dir="ltr">⁦.NET 8.0⁩ Runtime (داخل التفاصيل)</span><span class="state">حدّد</span></li><li class="on"><span class="box" aria-hidden="true"></span><span class="opt" dir="ltr">SQL Server Express 2019 LocalDB (يأتي مع الحزمة)</span><span class="state">حدّد</span></li></ul></div><div class="callout note"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ملاحظة</span><span class="c-title">من أين نعرف أن LocalDB يأتي مع الحزمة؟</span></div><div class="c-body"><p>من <a href="https://learn.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-community?view=vs-2022" target="_blank" rel="noopener">قائمة مكوّنات Visual Studio 2022 الرسمية</a>: في حزمة ASP.NET and web development، المكوّن SQL Server Express 2019 LocalDB مكتوب كمكوّن أساسي (Required).</p>
+</div></div><div class="callout note"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>ملاحظة</span><span class="c-title">كم يستغرق التثبيت؟</span></div><div class="c-body"><p>يعتمد على سرعة الإنترنت. قد يستغرق من ربع ساعة إلى ساعة. إذا طلب منك البرنامج إعادة تشغيل الحاسوب، فافعل ذلك.</p>
+</div></div><h2 id="الخطوة-3-التشغيل-الأول"><a class="anchor" href="#الخطوة-3-التشغيل-الأول" aria-hidden="true" tabindex="-1">#</a>الخطوة 3: التشغيل الأول</h2><ol>
+<li>افتح <strong>Visual Studio 2022</strong> من قائمة ابدأ.</li>
+<li>يمكنك تسجيل الدخول بحساب Microsoft أو تخطي هذه الخطوة.</li>
+<li>اختر الشكل الذي تحبه (فاتح أو داكن).</li>
+</ol>
+<h2 id="الخطوة-4-تأكد-أن-net-8-موجود"><a class="anchor" href="#الخطوة-4-تأكد-أن-net-8-موجود" aria-hidden="true" tabindex="-1">#</a>الخطوة 4: تأكد أن ⁦.NET 8⁩ موجود</h2><ol>
+<li>افتح Visual Studio.</li>
+<li>من القائمة العلوية اختر <strong>Tools → Command Line → Developer PowerShell</strong>.</li>
+<li>اكتب الأمر التالي واضغط Enter:</li>
+</ol>
+<div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Developer PowerShell</span><span class="code-lang">PowerShell</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-powershell"><code>dotnet <span class="token operator">--</span>list-runtimes</code></pre></div><div class="callout check"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تحقّق</span></div><div class="c-body"><p>يجب أن ترى سطرًا يبدأ بـ <code>Microsoft.AspNetCore.App 8.0</code>. هذا يعني أن ⁦.NET 8⁩ جاهز.</p>
+</div></div><details class="callout deep"><summary><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>تعمّق</span><span class="c-title">لماذا أرى SDK برقم 9؟</span><span class="chev" aria-hidden="true"></span></summary><div class="c-body"><p>إذا كتبت <code>dotnet --list-sdks</code> قد ترى رقمًا يبدأ بـ <code>9.0</code>. هذا طبيعي. الـ SDK هو «أداة البناء»، والإصدار 9 يستطيع بناء مشاريع ⁦.NET 8⁩ بدون مشكلة. المهم أن يكون <strong>Runtime</strong> الخاص بـ ⁦.NET 8⁩ موجودًا، وهو ما تحققنا منه.</p>
+</div></details><h2 id="الخطوة-5-أنشئ-المشروع"><a class="anchor" href="#الخطوة-5-أنشئ-المشروع" aria-hidden="true" tabindex="-1">#</a>الخطوة 5: أنشئ المشروع</h2><ol>
+<li>في شاشة البداية اضغط <strong>Create a new project</strong>.</li>
+<li>في مربع البحث اكتب <code>Web API</code>.</li>
+<li>اختر <strong>ASP.NET Core Web API</strong> (تأكد أن اللغة <strong>⁦C#⁩</strong>)، ثم <strong>Next</strong>.</li>
+<li>في <strong>Project name</strong> اكتب: <code>MatnasApi</code></li>
+<li>اختر مكانًا سهلًا للحفظ، مثلًا <code>C:\Projects</code>، ثم <strong>Next</strong>.</li>
+<li>في شاشة <strong>Additional information</strong> اضبط الخيارات هكذا:</li>
+</ol>
+<div class="options"><div class="options-head">Additional information</div><ul><li class="val"><span class="box" aria-hidden="true"></span><span class="opt" dir="ltr">Framework: ⁦.NET 8.0⁩ (Long Term Support)</span><span class="state">اختر</span></li><li class="val"><span class="box" aria-hidden="true"></span><span class="opt" dir="ltr">Authentication type: None</span><span class="state">اختر</span></li><li class="off"><span class="box" aria-hidden="true"></span><span class="opt" dir="ltr">Configure for HTTPS</span><span class="state">ألغِ التحديد</span></li><li class="off"><span class="box" aria-hidden="true"></span><span class="opt" dir="ltr">Enable container support</span><span class="state">ألغِ التحديد</span></li><li class="off"><span class="box" aria-hidden="true"></span><span class="opt" dir="ltr">Enable OpenAPI support</span><span class="state">ألغِ التحديد</span></li><li class="off"><span class="box" aria-hidden="true"></span><span class="opt" dir="ltr">Do not use top-level statements</span><span class="state">ألغِ التحديد</span></li><li class="on"><span class="box" aria-hidden="true"></span><span class="opt" dir="ltr">Use controllers</span><span class="state">حدّد</span></li></ul></div><ol start="7">
+<li>اضغط <strong>Create</strong>.</li>
+</ol>
+<div class="callout pitfall"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>انتبه</span><span class="c-title">اسم المشروع مهم</span></div><div class="c-body"><p>اكتب الاسم <code>MatnasApi</code> تمامًا كما هو. كل الكود في الدروس القادمة يستخدم <code>namespace MatnasApi</code>. إذا اخترت اسمًا آخر ستظهر لك أخطاء.</p>
+</div></div><h2 id="الخطوة-6-شغل-المشروع"><a class="anchor" href="#الخطوة-6-شغل-المشروع" aria-hidden="true" tabindex="-1">#</a>الخطوة 6: شغّل المشروع</h2><ol>
+<li>في الشريط العلوي، بجانب زر التشغيل الأخضر، اختر <strong>http</strong>.</li>
+<li>اضغط <strong>Ctrl+F5</strong> (تشغيل بدون Debug).</li>
+<li>ستفتح نافذة سوداء (الخادم)، ثم يفتح المتصفح.</li>
+</ol>
+<div class="callout check"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تحقّق</span></div><div class="c-body"><p>يعرض المتصفح نصًا يبدأ بـ <code>[{&quot;date&quot;:</code> — هذه بيانات تجريبية عن الطقس جاءت مع القالب. معنى ذلك أن الخادم يعمل.</p>
+</div></div><p>لإيقاف الخادم: أغلق النافذة السوداء، أو اضغط <strong>Shift+F5</strong> في Visual Studio.</p>
+<details class="callout deep"><summary><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>تعمّق</span><span class="c-title">ملاحظة عن دعم ⁦.NET 8⁩</span><span class="chev" aria-hidden="true"></span></summary><div class="c-body"><p>أعلنت Microsoft أن دعم ⁦.NET 8⁩ انتهى في <a href="https://devblogs.microsoft.com/dotnet/dotnet-8-9-end-of-support/" target="_blank" rel="noopener">10 نوفمبر 2026</a>. هذا لا يمنعك من التعلّم: المشاريع ما زالت تعمل كما هي. الفرق أن Microsoft لم تعد ترسل تحديثات أمان لهذا الإصدار، لذلك لا يُنصح به لموقع حقيقي على الإنترنت.</p>
+</div></details><h2 id="كتاب-المشروع"><a class="anchor" href="#كتاب-المشروع" aria-hidden="true" tabindex="-1">#</a>كتاب المشروع</h2><div class="callout book"><div class="c-head"><span class="c-label"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5v-17Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 7h7M9 11h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>كتاب المشروع</span><span class="c-title">ابدأ الكتاب من اليوم</span></div><div class="c-body"><ol>
+<li>نزّل <a href="downloads/project-book-template.docx">قالب كتاب المشروع</a> واحفظه باسم مثل <code>كتاب المشروع - اسمك.docx</code>.</li>
+<li>املأ <strong>صفحة الغلاف</strong>: اسم المدرسة، اسم المشروع، اسمك ورقم هويتك، اسم المرشد، اسم البديل (شبكات وخدمات ويب، برمجة غير متزامنة وقواعد بيانات)، وتاريخ التسليم.</li>
+<li>في فصل <strong>المقدمة ← بيئة العمل</strong> اكتب: Visual Studio 2022 Community، ولغة ⁦C#⁩ مع ⁦.NET 8⁩، ولماذا اخترتها (مجانية، ونفس الأداة للخادم والواجهة وقاعدة البيانات).</li>
+<li>خذ صورة شاشة لـ <strong>Visual Studio Installer</strong> وحزمة ASP.NET and web development محدّدة، وضعها تحت هذا القسم.</li>
+</ol>
+<p>كل ما تحتاج معرفته عن الكتاب موجود في صفحة <a href="book.html">كتاب المشروع</a>.</p>
+</div></div><h2 id="ملخص"><a class="anchor" href="#ملخص" aria-hidden="true" tabindex="-1">#</a>ملخص</h2><ul>
+<li>نزّلنا Visual Studio <strong>2022</strong> من الرابط الصحيح.</li>
+<li>اخترنا حزمة <strong>ASP.NET and web development</strong>، ومعها LocalDB.</li>
+<li>تأكدنا أن ⁦.NET 8⁩ مثبّت.</li>
+<li>أنشأنا مشروع <strong>MatnasApi</strong> وشغّلناه.</li>
+</ul>
+<h2 id="تحديات"><a class="anchor" href="#تحديات" aria-hidden="true" tabindex="-1">#</a>تحديات</h2><div class="challenges" id="ch-0"><div class="ch-tabs" role="tablist"><button type="button" role="tab" class="ch-tab active" aria-selected="true" data-i="0">1. اعرف الإصدارات</button><button type="button" role="tab" class="ch-tab" aria-selected="false" data-i="1">2. غيّر الشكل</button><button type="button" role="tab" class="ch-tab" aria-selected="false" data-i="2">3. ابحث عن رقم المنفذ</button></div><div class="ch-panel" role="tabpanel"><div class="ch-num">التحدي 1 من 3</div><h4>اعرف الإصدارات</h4><p>افتح <strong>Developer PowerShell</strong> واكتب أمرًا يعرض كل إصدارات الـ SDK المثبتة.</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next">التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><div class="code-block"><div class="code-head"><span class="code-title" dir="ltr">Developer PowerShell</span><span class="code-lang">PowerShell</span><button class="copy-btn" type="button" aria-label="نسخ الكود"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>نسخ</span></button></div><pre dir="ltr" class="language-powershell"><code>dotnet <span class="token operator">--</span>list-sdks</code></pre></div><p>سترى قائمة، كل سطر فيها رقم إصدار ومكان التثبيت.</p>
+</div></div><div class="ch-panel" role="tabpanel" hidden><div class="ch-num">التحدي 2 من 3</div><h4>غيّر الشكل</h4><p>غيّر شكل Visual Studio من فاتح إلى داكن (أو العكس).</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next">التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><p>من القائمة اختر <strong>Tools → Theme</strong> ثم اختر الشكل الذي تريده.</p>
+</div></div><div class="ch-panel" role="tabpanel" hidden><div class="ch-num">التحدي 3 من 3</div><h4>ابحث عن رقم المنفذ</h4><p>افتح نافذة <strong>Solution Explorer</strong>، ثم افتح الملف <code>launchSettings.json</code>. ما هو العنوان المكتوب في <code>applicationUrl</code> داخل الإعداد <code>http</code>؟</p>
+<div class="ch-actions"><button type="button" class="btn-sol">إظهار الحل</button><button type="button" class="btn-next" hidden>التحدي التالي ←</button></div><div class="ch-solution" hidden><div class="sol-label">الحل</div><p>إذا لم تكن النافذة ظاهرة: <strong>View → Solution Explorer</strong>. الملف موجود داخل المجلد <strong>Properties</strong>. ستجد عنوانًا مثل <code>http://localhost:5123</code>. الرقم يختلف من جهاز لآخر. في الدرس القادم سنثبّته على <code>5080</code> حتى يكون عند الجميع نفس العنوان.</p>
+</div></div></div>
+  <nav class="pager" aria-label="التنقل بين الدروس">
+    <a class="pager-card prev" href="index.html"><span class="p-label">→ السابق: الصفحة الرئيسية</span><span class="p-title">عن الدليل</span></a>
+    <a class="pager-card next" href="lesson-2.html"><span class="p-label">التالي: الدرس 2 ←</span><span class="p-title">جانب الخادم — ⁦C#⁩ وMVVM</span></a>
+  </nav>
+</main>
+<nav class="toc" aria-label="في هذه الصفحة"><div class="toc-title">في هذه الصفحة</div><ul><li class="d2"><a href="#قبل-أن-تبدأ">قبل أن تبدأ</a></li><li class="d2"><a href="#الخطوة-1-نزل-البرنامج">الخطوة 1: نزّل البرنامج</a></li><li class="d2"><a href="#الخطوة-2-اختر-حزمة-العمل">الخطوة 2: اختر حزمة العمل</a></li><li class="d2"><a href="#الخطوة-3-التشغيل-الأول">الخطوة 3: التشغيل الأول</a></li><li class="d2"><a href="#الخطوة-4-تأكد-أن-net-8-موجود">الخطوة 4: تأكد أن ⁦.NET 8⁩ موجود</a></li><li class="d2"><a href="#الخطوة-5-أنشئ-المشروع">الخطوة 5: أنشئ المشروع</a></li><li class="d2"><a href="#الخطوة-6-شغل-المشروع">الخطوة 6: شغّل المشروع</a></li><li class="d2"><a href="#كتاب-المشروع">كتاب المشروع</a></li><li class="d2"><a href="#ملخص">ملخص</a></li><li class="d2"><a href="#تحديات">تحديات</a></li></ul></nav>
+</div>
+<footer class="foot"><div class="foot-in">
+  <div><b>دليل تطوير الويب</b><p>دليل عملي لتعلّم تطوير الويب بالبناء: ⁦C#⁩ و⁦.NET 8⁩، وقاعدة بيانات SQL Server (LocalDB)، وHTML وCSS وJavaScript.</p></div>
+  <div><b>مصادر رسمية</b><ul>
+    <li><a href="https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements" target="_blank" rel="noopener">متطلبات Visual Studio 2022</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/aspnet/core/tutorials/first-web-api?view=aspnetcore-8.0" target="_blank" rel="noopener">أول Web API في ASP.NET Core</a></li>
+    <li><a href="https://learn.microsoft.com/en-us/sql/connect/ado-net/microsoft-ado-net-sql-server" target="_blank" rel="noopener">توثيق Microsoft.Data.SqlClient</a></li>
+    <li><a href="https://meyda.education.gov.il/files/CSIT/Eval_Int_Async_DB_02052024.pdf" target="_blank" rel="noopener">مخطط تقييم المشروع (وزارة التربية)</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener">استخدام fetch (MDN)</a></li>
+  </ul></div>
+</div></footer>
+<div class="search-modal" hidden role="dialog" aria-modal="true" aria-label="بحث">
+  <div class="search-box">
+    <div class="search-input"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="ابحث: SQL، fetch، interface…" aria-label="نص البحث"><kbd>Esc</kbd></div>
+    <ul class="search-results" role="listbox"></ul>
+    <div class="search-foot">↑ ↓ للتنقّل · Enter للفتح</div>
+  </div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
